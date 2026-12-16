@@ -33,6 +33,7 @@ DT.drawPanelContent = function (g, panel) {
     var o = panel === 1 ? DT.mutatedCopy(w.objects[i]) : w.objects[i];
     if (o) DT.drawObject(g, o, w.t);
   }
+  DT.paintForeground(g, meta.id, w.t);
   DT.drawVariantOverlay(g, w.variant, w.t);
   /* hint pulse on both panels */
   if (w.hintIdx >= 0 && w.t < w.hintUntil && !w.found[w.hintIdx]) {
@@ -121,7 +122,7 @@ DT.drawLoupe = function (g) {
   var off = DT.loupeCanvas.getContext('2d');
   off.clearRect(0, 0, DT.PANEL_W, DT.PANEL_H);
   DT.drawPanelContent(off, loupe.panel);
-  var R = 92, zoom = loupe.zoom;
+  var R = 70, zoom = loupe.zoom; /* v4: smaller lens, hero stays whole */
   var src = (R * 2) / zoom; /* panel pixels shown across the lens */
   g.save();
   /* drop shadow + handle first, under the lens */
@@ -214,7 +215,7 @@ DT.draw = function (g) {
         ? [['PLAY AGAIN', 'level:0'], ['LEVELS', 'title']]
         : [['NEXT PLATE', 'next'], ['LEVELS', 'title']]);
     for (var i = 0; i < 3; i++)
-      DT.starShape(g, DT.W / 2 - 52 + i * 52, card.y + 80, 21, i < (w.lastStars || 1));
+      DT.starShape(g, DT.W / 2 - 52 + i * 52, card.y + 66, 19, i < (w.lastStars || 1));
   } else if (w.screen === 'gameover') {
     DT.overlayCard(g, 'OUT OF LUCK',
       [DT.remaining() + ' slips were still hiding',

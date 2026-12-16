@@ -15,9 +15,13 @@ repainted in four time variants (Dawn, Midday, Dusk, Midnight, with
 their own palette wash and drifting props: dust motes, sparkles,
 falling leaves, fireflies). 6 dioramas × 4 variants = 24 plates,
 every plate hiding exactly 7 fair slips among dozens of objects:
-a scarf in a cousin colour, a candle snuffed out, a gear missing a
-tooth, a book gone from the pile. The big counter between the
-panels always shows how many are still hiding.
+a candle snuffed out, a gear missing a tooth, a book gone from
+the pile, a hat flower lost. Every scene is composed in three
+depth planes — a dark cropped foreground, a living hero subject
+(the clockmaker, the vintner, the camel handler, the conductor),
+and a lit background — so the twin panels read at a glance. The
+big counter between the panels always shows how many are still
+hiding.
 
 ## The clockmaker's tools
 

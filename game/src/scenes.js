@@ -44,10 +44,11 @@ DT.sceneObjects = function (id) {
     list.push(M(O('lamp', 216, 34, 0.9, '#2e6d6a', '#ffd977', 1, true), 'detail'));
     list.push(M(O('lamp', 392, 32, 0.9, '#8c3b2e', '#ffd977', 2, true), 'detail'));
     /* the hero clock — never mutated: its hands stay honest */
-    list.push(O('heroClock', 392, 182, 1.06, '#5a3620', '#d9a84e', 2.6, false));
-    /* the clockmaker, arm over the hero's rim, gear in hand;
-       her scarf is the mutation, origin on the scarf itself */
-    list.push(M(O('clockmaker', 168, 242, 0.88, '#c23b4e', '#d9a84e', 1, true), 'color'));
+    list.push(O('heroClock', 392, 182, 1.13, '#5a3620', '#d9a84e', 2.6, false));
+    /* v4: clockmaker larger and NEVER mutated — the scarf colour
+       jump was the cover's loudest accidental difference. Fair
+       slips now live on supporting objects only. */
+    list.push(O('clockmaker', 164, 250, 0.98, '#c23b4e', '#d9a84e', 1, false));
     /* shelf of six big objects (plank painted at y=392) */
     list.push(M(O('books', 54, 366, 1.18, '#7a3b4f', '#3f6d8c', 1, true), 'detail'));
     list.push(M(O('globe', 292, 352, 1.08, '#2e7d8c', '#c9973f', 2, true), 'detail'));
@@ -96,6 +97,8 @@ DT.sceneObjects = function (id) {
     list.push(M(O('basket', 176, 508, 1.36, '#b07a3a', '#e8c84a', 1, true), 'detail'));
     list.push(M(O('basket', 440, 514, 1.2, '#a06a30', '#c23b4e', 2, true), 'color'));
     list.push(M(O('jar', 304, 504, 1.12, '#b0552e', '#f2d492', 3, true), 'detail'));
+    /* v4 living hero: the vintner mid-row, basket on her hip */
+    list.push(M(O('vintner', 306, 424, 1.52, '#7a3b5e', '#e8c84a', 1, true), 'detail'));
     for (i = 0; i < 8; i++)
       list.push(M(O('flower', 40 + i * 74, 536 - (i % 2) * 14, 0.9,
         ['#e84f5e', '#ffb52e', '#e86a92', '#f7ead2'][i % 4], '#fff3c4', i, true), 'detail'));
@@ -133,15 +136,17 @@ DT.sceneObjects = function (id) {
     /* A hero camel twice life-size, a glowing tent, a moonlit pool;
        stars, shrubs and camp clutter fill every layer. */
     rng = DT.mulberry32(303);
-    for (i = 0; i < 16; i++)
-      list.push(O('star', 28 + rng() * 540, 22 + rng() * 140, 0.46 + rng() * 0.4,
+    for (i = 0; i < 8; i++)
+      list.push(O('star', 28 + rng() * 540, 22 + rng() * 140, 0.4 + rng() * 0.55,
         '#ffe98a', '#ffb52e', i, false));
     list.push(M(O('camel', 506, 292, 0.78, '#b07a44', '#3f6d8c', 4, true), 'detail'));
     list.push(M(O('palm', 82, 306, 1.5, '#2f8c57', '#43a866', 1, true), 'detail'));
     list.push(M(O('palm', 520, 330, 1.28, '#2f8c57', '#43a866', 2, true), 'detail'));
     list.push(M(O('tent', 140, 398, 1.68, '#c2552e', '#f2d492', 1, true), 'detail'));
     list.push(M(O('tent', 476, 376, 1.02, '#3f6d8c', '#f7ead2', 2, true), 'color'));
-    list.push(M(O('camel', 348, 414, 1.95, '#c98d4b', '#c23b4e', 1, true), 'detail'));
+    list.push(M(O('camel', 366, 406, 2.22, '#c98d4b', '#c23b4e', 1, true), 'detail'));
+    /* v4 living hero beside the camel: its handler with a lead rope */
+    list.push(M(O('handler', 238, 452, 1.34, '#2e6d7a', '#f2d492', 1, true), 'detail'));
     list.push(M(O('fire', 240, 502, 1.22, '#e86a2e', '#ffb52e', 1, true), 'detail'));
     list.push(M(O('jar', 82, 502, 1.22, '#b0552e', '#f2d492', 1, true), 'detail'));
     list.push(M(O('jar', 530, 508, 1.06, '#3f6d8c', '#f7ead2', 2, true), 'color'));
@@ -217,6 +222,8 @@ DT.sceneObjects = function (id) {
     list.push(M(O('pigeon', 424, 416, 0.98, '#a3aeb8', '#f7ead2', 2, true), 'hide'));
     list.push(M(O('pigeon', 298, 188, 0.9, '#8a97a3', '#bfe0e8', 3, true), 'hide'));
     list.push(M(O('sign', 298, 404, 1.02, '#26303a', '#f7ead2', 1, true), 'detail'));
+    /* v4 living hero on the platform: the conductor, flag raised */
+    list.push(M(O('conductor', 318, 458, 1.42, '#26303a', '#ffb52e', 1, true), 'detail'));
     list.push(M(O('cat', 524, 520, 0.94, '#e8873a', '#f7ead2', 2, true), 'detail'));
     list.push(M(O('plant', 62, 516, 1.02, '#b0552e', '#57a85e', 1, true), 'detail'));
     list.push(M(O('flag', 544, 124, 1.06, '#3f6d8c', '#f7ead2', 2, true), 'color'));
@@ -764,6 +771,102 @@ DT.paintBackdrop = function (g, id, t) {
     DT.vignette(g, W, H, 0.2);
     void t;
   }
+};
+
+/* v4 FOREGROUND LAYER — the third depth plane. Dark cropped
+   silhouettes at the frame edges, identical on both panels, drawn
+   AFTER the objects so every shot reads foreground / hero /
+   background in two seconds instead of one flat plane. */
+DT.paintForeground = function (g, id, t) {
+  var W = DT.PANEL_W, H = DT.PANEL_H, i;
+  g.save();
+  if (id === 'atelier') {
+    /* giant gear silhouettes cropped by both bottom corners */
+    var gearSil = function (x, y, r, col) {
+      g.save(); g.translate(x, y); g.rotate(t * 0.05);
+      for (i = 0; i < 10; i++) {
+        g.save(); g.rotate(i * Math.PI / 5);
+        DT.rr(g, -r * 0.13, -r * 1.18, r * 0.26, r * 0.34, 4, col);
+        g.restore();
+      }
+      DT.circ(g, 0, 0, r, col);
+      DT.circ(g, 0, 0, r * 0.42, 'rgba(10,30,32,0.92)');
+      g.restore();
+    };
+    gearSil(-26, H + 18, 86, 'rgba(16,34,36,0.88)');
+    gearSil(W + 30, H + 26, 104, 'rgba(12,28,30,0.9)');
+    /* hanging chains with a counterweight, top corners */
+    for (i = 0; i < 9; i++) {
+      DT.circ(g, 34, 8 + i * 17, 5.4, 'rgba(20,40,42,0.85)');
+      DT.circ(g, W - 34, 8 + i * 17, 5.4, 'rgba(20,40,42,0.85)');
+    }
+    DT.ell(g, 34, 172, 13, 22, 'rgba(24,44,46,0.9)');
+    DT.ell(g, W - 34, 172, 13, 22, 'rgba(24,44,46,0.9)');
+  } else if (id === 'vineyard') {
+    /* grape-leaf canopy cropped by the top corners + a barrel rim */
+    var leafSil = function (x, y, r, col) {
+      for (i = 0; i < 5; i++)
+        DT.ell(g, x + Math.cos(i * 1.26) * r * 0.55, y + Math.sin(i * 1.26) * r * 0.4,
+          r * 0.62, r * 0.34, col, i * 1.26);
+      DT.circ(g, x, y, r * 0.4, col);
+    };
+    leafSil(-8, -14, 86, 'rgba(38,74,34,0.88)');
+    leafSil(W + 10, -20, 98, 'rgba(32,66,30,0.9)');
+    DT.ell(g, -34, H + 44, 118, 62, 'rgba(74,44,22,0.92)');
+    DT.ell(g, W + 40, H + 52, 128, 66, 'rgba(66,38,20,0.94)');
+    DT.ell(g, -34, H + 20, 96, 34, 'rgba(122,78,44,0.85)');
+    DT.ell(g, W + 40, H + 28, 104, 36, 'rgba(112,70,40,0.85)');
+  } else if (id === 'oasis') {
+    /* palm fronds sweeping in from both top corners */
+    var frond = function (x, y, dir) {
+      for (i = 0; i < 6; i++) {
+        g.save(); g.translate(x, y); g.rotate(dir * (0.25 + i * 0.24));
+        DT.ell(g, dir * 86, 0, 92, 13 - i, 'rgba(18,58,44,0.88)');
+        g.restore();
+      }
+    };
+    frond(-16, -10, 1); frond(W + 16, -10, -1);
+    /* near dune lip across the bottom, darkest plane */
+    g.fillStyle = 'rgba(96,56,28,0.9)';
+    g.beginPath(); g.moveTo(0, H);
+    g.quadraticCurveTo(W * 0.3, H - 58, W * 0.62, H - 30);
+    g.quadraticCurveTo(W * 0.85, H - 12, W, H - 34);
+    g.lineTo(W, H); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(255,226,170,0.5)'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, H - 6);
+    g.quadraticCurveTo(W * 0.3, H - 58, W * 0.62, H - 30);
+    g.quadraticCurveTo(W * 0.85, H - 12, W, H - 34); g.stroke();
+  } else if (id === 'station') {
+    /* canopy pillars cropped by both edges + hanging lamps */
+    g.fillStyle = 'rgba(26,34,46,0.92)';
+    g.fillRect(-6, 120, 30, H - 120); g.fillRect(W - 24, 120, 30, H - 120);
+    g.fillStyle = 'rgba(255,220,160,0.16)';
+    g.fillRect(20, 120, 4, H - 120); g.fillRect(W - 28, 120, 4, H - 120);
+    for (i = 0; i < 2; i++) {
+      var lx2 = i ? W - 62 : 62;
+      DT.ln(g, lx2, 128, lx2, 176, 3.4, 'rgba(26,34,46,0.9)');
+      var lg = g.createRadialGradient(lx2, 196, 4, lx2, 196, 64);
+      lg.addColorStop(0, 'rgba(255,224,150,0.75)');
+      lg.addColorStop(1, 'rgba(255,224,150,0)');
+      g.fillStyle = lg; g.beginPath(); g.arc(lx2, 196, 64, 0, 6.2832); g.fill();
+      DT.tri(g, lx2 - 20, 190, lx2 + 20, 190, lx2, 172, '#26303a');
+      DT.circ(g, lx2, 198, 10, '#ffd977');
+    }
+    /* platform edge shadow at the very bottom */
+    g.fillStyle = DT.grad(g, H - 46, H, [[0, 'rgba(40,22,10,0)'], [1, 'rgba(40,22,10,0.55)']]);
+    g.fillRect(0, H - 46, W, 46);
+  } else if (id === 'rainforest') {
+    DT.ell(g, -30, -24, 130, 66, 'rgba(8,44,30,0.9)');
+    DT.ell(g, W + 34, -28, 142, 72, 'rgba(8,44,30,0.92)');
+    DT.ell(g, -44, H + 30, 124, 64, 'rgba(6,36,24,0.94)');
+    DT.ell(g, W + 48, H + 36, 134, 68, 'rgba(6,36,24,0.94)');
+  } else { /* bookshop */
+    g.fillStyle = 'rgba(24,36,58,0.9)';
+    g.fillRect(-6, 0, 26, H); g.fillRect(W - 20, 0, 26, H);
+    DT.ell(g, -20, H + 26, 130, 58, 'rgba(220,232,248,0.95)');
+    DT.ell(g, W + 24, H + 30, 140, 62, 'rgba(210,226,244,0.95)');
+  }
+  g.restore();
 };
 
 /* Variant overlay: each time-of-day variant repaints the plate

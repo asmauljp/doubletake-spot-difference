@@ -323,6 +323,107 @@ DT.drawObject = function (g, o, t) {
     DT.circ(g, 0, 0, 2.8, '#fdf0d2');
     g.restore();
     break; }
+  case 'vintner': case 'handler': case 'conductor': {
+    /* v4 living heroes, one painter, three uniforms. Origin at the
+       waist; alt = a small detail (hat flower / sash knot / flag
+       stripe), never the face. Feet planted, contact shadow under. */
+    DT.shadow(g, 2, 92, 44);
+    var skin = '#e8a878', hair = o.kind === 'vintner' ? '#4a2c1a' : '#2c1d12';
+    /* legs + boots, mid-stride */
+    DT.ln(g, -9, 34, -20, 78, 17, o.kind === 'conductor' ? '#26303a' : '#5a4632');
+    DT.ln(g, 10, 34, 24, 74, 17, o.kind === 'conductor' ? '#31435c' : '#6d543c');
+    DT.ell(g, -24, 84, 13, 6, '#33200f'); DT.ell(g, 28, 80, 13, 6, '#33200f');
+    /* torso uniform with a lit side and a shaded side */
+    g.beginPath();
+    g.moveTo(-27, -28); g.quadraticCurveTo(0, -38, 27, -28);
+    g.lineTo(31, 42); g.lineTo(-31, 42); g.closePath();
+    g.fillStyle = c; g.fill();
+    g.beginPath();
+    g.moveTo(2, -34); g.quadraticCurveTo(16, -34, 27, -28);
+    g.lineTo(31, 42); g.lineTo(4, 42); g.closePath();
+    g.fillStyle = 'rgba(255,240,205,0.18)'; g.fill();
+    DT.rr(g, -31, 34, 62, 11, 4, DT.shade(c, 0.62));       /* belt/sash */
+    DT.rr(g, -7, 35, 14, 9, 3, c2);
+    if (o.kind === 'vintner') {
+      DT.rr(g, -20, -6, 40, 42, 6, '#e8dcc0');             /* apron */
+      DT.rr(g, -13, 16, 26, 15, 4, '#d8c8a4');
+      for (var pb = 0; pb < 5; pb++)                       /* grapes in pocket */
+        DT.circ(g, -8 + pb * 4.4, 15 - (pb % 2) * 3, 3.4, '#6a3d8c');
+    } else if (o.kind === 'handler') {
+      DT.ln(g, -24, -24, 24, 30, 10, '#c23b4e');           /* sash */
+      DT.circ(g, o.alt ? -16 : 14, 24, 6, '#f2d492');      /* sash knot (alt) */
+    } else {
+      for (var cb = 0; cb < 3; cb++) DT.circ(g, 0, -16 + cb * 17, 3.2, '#d9a84e');
+      DT.rr(g, 12, -22, 15, 10, 3, '#ffb52e');             /* badge */
+    }
+    /* arms: one bent to the hip/basket, one working */
+    DT.ln(g, -25, -20, -46, 14, 16, DT.shade(c, 0.85));
+    DT.ln(g, -46, 14, -34, 36, 12, skin);
+    DT.circ(g, -33, 38, 8.4, skin);
+    if (o.kind === 'vintner') {
+      DT.ln(g, 25, -20, 48, 6, 16, c);
+      DT.ln(g, 48, 6, 44, 30, 12, skin);
+      DT.circ(g, 44, 32, 8.4, skin);
+      /* harvest basket brimming with grapes, held low */
+      DT.tri(g, 22, 40, 68, 40, 60, 74, '#a8743f');
+      DT.tri(g, 22, 40, 68, 40, 60, 74, 'rgba(0,0,0,0)');
+      DT.rr(g, 20, 34, 50, 10, 5, '#7a4e2c');
+      for (var gb = 0; gb < 7; gb++)
+        DT.circ(g, 28 + gb * 6, 32 - (gb % 2) * 5, 5.2, gb % 2 ? '#7a4a9c' : '#6a3d8c');
+      DT.ell(g, 46, 24, 10, 5, '#57a85e', -0.5);
+    } else if (o.kind === 'handler') {
+      DT.ln(g, 25, -20, 52, -2, 16, c);
+      DT.ln(g, 52, -2, 70, 12, 12, skin);
+      DT.circ(g, 72, 13, 8.4, skin);
+      /* lead rope running off toward the camel */
+      g.beginPath(); g.moveTo(72, 13);
+      g.quadraticCurveTo(104, 26, 132, 8);
+      g.lineWidth = 4.4; g.strokeStyle = '#8a5f36'; g.stroke();
+      DT.circ(g, 72, 13, 5, '#c9973f');
+    } else {
+      DT.ln(g, 25, -20, 50, -44, 16, c);                   /* flag arm raised */
+      DT.ln(g, 50, -44, 58, -68, 12, skin);
+      DT.circ(g, 59, -70, 8.4, skin);
+      DT.ln(g, 59, -96, 59, -52, 4, '#5a3a20');            /* flag pole */
+      g.beginPath(); g.moveTo(59, -96);
+      g.quadraticCurveTo(84, -90, 100, -96);
+      g.quadraticCurveTo(84, -82, 59, -78); g.closePath();
+      g.fillStyle = '#2e7d4f'; g.fill();
+      if (!o.alt) DT.rr(g, 66, -92, 22, 5, 2, '#f7ead2');  /* flag stripe (alt) */
+    }
+    /* head: warm skin, simple readable face looking at the work */
+    DT.rr(g, -8, -48, 16, 16, 5, DT.shade(skin, 0.92));
+    DT.circ(g, 0, -62, 23, skin);
+    DT.ell(g, -13, -54, 5, 3.2, 'rgba(232,120,110,0.4)');
+    DT.ell(g, 14, -54, 5, 3.2, 'rgba(232,120,110,0.4)');
+    DT.ell(g, -8, -64, 5, 3.8, '#fffaf0'); DT.ell(g, 9, -64, 5, 3.8, '#fffaf0');
+    DT.circ(g, -6, -64, 2.1, '#2c1d12'); DT.circ(g, 11, -64, 2.1, '#2c1d12');
+    DT.ln(g, -13, -72, -3, -73, 3, hair); DT.ln(g, 4, -73, 14, -72, 3, hair);
+    DT.ln(g, 2, -60, 0, -54, 2.2, DT.shade(skin, 0.78));
+    g.beginPath(); g.arc(1, -50, 6, 0.35, Math.PI - 0.35);
+    g.lineWidth = 2.4; g.strokeStyle = '#9c5a3c'; g.lineCap = 'round'; g.stroke();
+    if (o.kind === 'vintner') {
+      DT.circ(g, -20, -76, 9, hair);                       /* side bun */
+      g.beginPath(); g.arc(0, -66, 23.5, Math.PI * 1.05, Math.PI * 1.95);
+      g.lineWidth = 10; g.strokeStyle = hair; g.stroke();
+      DT.ell(g, 0, -86, 34, 8, '#e8c84a');                 /* straw hat brim */
+      DT.ell(g, 0, -92, 19, 11, '#f2d492');
+      DT.rr(g, -19, -88, 38, 6, 3, '#c23b4e');
+      if (!o.alt) DT.circ(g, 17, -90, 4.6, '#e86a92');     /* hat flower (alt) */
+    } else if (o.kind === 'handler') {
+      g.beginPath(); g.arc(0, -66, 23.5, Math.PI * 1.02, Math.PI * 1.98);
+      g.lineWidth = 13; g.strokeStyle = '#f2e3c8'; g.stroke(); /* turban wrap */
+      DT.ell(g, 0, -88, 17, 10, '#f7ead2');
+      DT.circ(g, 0, -84, 4.4, '#c23b4e');
+      DT.rr(g, -24, -72, 9, 30, 4, '#e8dcc0');             /* turban tail */
+    } else {
+      DT.rr(g, -24, -92, 48, 17, 7, '#1d242c');            /* conductor cap */
+      DT.ell(g, 4, -76, 27, 6, '#1d242c');                 /* peak */
+      DT.rr(g, -24, -80, 48, 5, 2, '#d9a84e');
+      DT.circ(g, 0, -86, 4.6, '#ffb52e');
+      DT.ell(g, -21, -66, 6, 12, hair); DT.ell(g, 21, -66, 6, 12, hair);
+    }
+    break; }
   case 'globe': {
     /* Shelf globe on a turned stand; alt = continents shifted. */
     DT.shadow(g, 0, 34, 24);

@@ -12,13 +12,14 @@ DT.runShot = function (name, seed) {
   }
   if (name === 'atelier') {
     /* cover: clockmaker + hero clock, 3 found / 4 left, and the
-       2.5x loupe staged over the hero dial on panel B */
+       2.5x loupe staged over a SUPPORTING shelf object on panel B
+       so both hero dials stay whole and the twins read identical */
     DT.startLevel(2, seed, false, { mode: 'classic', variant: 0 });
     findNext(0); findNext(1); findNext(0);
     w.score = 1180; w.streak = 3; w.bestStreak = 3;
     w.timeLeft = 112; w.feedback = 'Found it! +140'; w.feedbackUntil = w.t + 9;
     w.loupe.enabled = true;
-    DT.moveLoupe(DT.PANEL_BX + 414, DT.PANEL_Y + 196);
+    DT.moveLoupe(DT.PANEL_BX + 300, DT.PANEL_Y + 358);
   } else if (name === 'vineyard') {
     /* blink mode at dusk: comparator held, label showing, panel B
        caught on its mutated frame between flashes */

@@ -127,14 +127,16 @@ DT.overlayCard = function (g, title, lines, buttons) {
   /* Compact card, light dim: the finished scene stays bright and
      readable behind the result (well under 30% of the frame). */
   g.fillStyle = 'rgba(18,10,5,0.26)'; g.fillRect(0, 0, DT.W, DT.H);
-  var cw = 460, ch = 252 + lines.length * 14, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 6;
+  /* v4: narrower, shorter, seated low — counter + station clock
+     stay readable above the card (under 28% of the frame) */
+  var cw = 404, ch = 214 + lines.length * 12, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 74;
   DT.rr(g, x, y + 8, cw, ch, 22, 'rgba(0,0,0,0.4)');
   DT.rr(g, x, y, cw, ch, 22, 'rgba(44,28,16,0.96)');
   g.lineWidth = 3; g.strokeStyle = '#ffb52e';
   g.beginPath(); g.roundRect(x, y, cw, ch, 22); g.stroke();
-  DT.text(g, title, DT.W / 2, y + 42, 32, '#ffd977', 'center');
+  DT.text(g, title, DT.W / 2, y + 36, 29, '#ffd977', 'center');
   for (var i = 0; i < lines.length; i++)
-    DT.text(g, lines[i], DT.W / 2, y + 92 + i * 29, i === 1 ? 20 : 19,
+    DT.text(g, lines[i], DT.W / 2, y + 80 + i * 27, i === 1 ? 19 : 18,
       i === 1 ? '#a8f2ea' : '#fff6e3', 'center', i === 0 ? 'normal' : 'bold');
   var bw = 180, gap = 16, totalW = buttons.length * bw + (buttons.length - 1) * gap;
   for (i = 0; i < buttons.length; i++)
