@@ -1,14 +1,25 @@
 'use strict';
-/* Game state and rules: levels, recorded mutations, scoring, timer,
-   hearts, hints, streaks, particles and saved stars. */
+/* Game state and rules: plates (diorama x variant), recorded
+   mutations, scoring, timer, hearts, hints, streaks, particles,
+   saved stars — plus the three signature systems: the loupe (a
+   2.5x magnifier that follows the pointer), the blink comparator
+   (hold to flash the right panel back to the left picture), and
+   the verdict (accuse whoever changed the scene). */
 DT.world = {
-  screen: 'title', /* title | playing | paused | complete | gameover | campaign */
-  level: 0, seed: 1, objects: [], diffs: [], found: [],
+  screen: 'title', /* title|playing|paused|verdict|complete|gameover|campaign */
+  level: 0, variant: 0, mode: 'classic', seed: 1,
+  objects: [], diffs: [], found: [],
   score: 0, streak: 0, bestStreak: 0, hearts: DT.HEARTS, hints: DT.HINTS_PER_LEVEL,
   timeLeft: 0, timeTotal: 0, mistakes: 0, hintsUsed: 0,
   hintIdx: -1, hintUntil: 0, feedback: '', feedbackUntil: 0,
   marks: [], particles: [], shakeUntil: 0, t: 0,
   cursor: { panel: 0, x: 298, y: 280, visible: false },
+  /* loupe state: pointer position in game coords + which panel */
+  loupe: { x: 0, y: 0, panel: 0, visible: false, enabled: true, zoom: DT.LOUPE_ZOOM },
+  /* blink comparator state: held = right panel flashes to picture A */
+  blinkHeld: false,
+  /* verdict state for the finished plate */
+  verdict: { suspects: [], culprit: 0, clue: '', pick: -1, correct: false, bonus: 0 },
   stars: [0, 0, 0, 0, 0, 0], bestScore: 0, muted: false, frozen: false
 };
 DT.loadSave = function () {
@@ -30,11 +41,11 @@ DT.saveSave = function () {
   } catch (e) { /* ignore */ }
 };
 /* Fair mutations only. Each scene curates a pool of objects tagged with
-   the one mutation that suits them (o.mutType): clock hands nudge, a
-   candle goes out, a gear loses a tooth, a book leaves the pile, a
-   frame changes to a neighbouring hue. Nothing flips green-to-pink,
-   nothing balloons in size, no big silhouette vanishes — a difference
-   should reward looking, not announce itself across the room. */
+   the one mutation that suits them (o.mutType): a scarf changes to a
+   cousin colour, a candle goes out, a gear loses a tooth, a book
+   leaves the pile. Nothing flips green-to-pink, nothing balloons in
+   size, no hero silhouette vanishes — a difference should reward
+   looking, not announce itself across the room. */
 DT.familyColor = function (hex) {
   /* Rotate the hue ~34 degrees, keep saturation/lightness: the new
      colour is plainly a cousin of the old one. */
@@ -60,11 +71,27 @@ DT.familyColor = function (hex) {
   }
   return '#' + hex2(rgb[0]) + hex2(rgb[1]) + hex2(rgb[2]);
 };
-DT.startLevel = function (levelIdx, seed, keepScore) {
+/* The daily plate: one diorama, variant and seed dealt from the
+   calendar date, identical for every player that day. */
+DT.dailyPlate = function (date) {
+  var d = date || new Date();
+  var stamp = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  var rng = DT.mulberry32(stamp);
+  return {
+    level: Math.floor(rng() * DT.LEVELS.length),
+    variant: Math.floor(rng() * DT.VARIANTS.length),
+    seed: stamp % 100000
+  };
+};
+DT.startLevel = function (levelIdx, seed, keepScore, opts) {
+  opts = opts || {};
   var w = DT.world, meta = DT.LEVELS[levelIdx];
   w.level = levelIdx; w.seed = seed || 1;
+  w.variant = opts.variant != null ? opts.variant : (w.variant || 0);
+  if (opts.mode) w.mode = opts.mode;
+  var mode = DT.modeById(w.mode);
   w.objects = DT.sceneObjects(meta.id);
-  var rng = DT.mulberry32(9000 + levelIdx * 131 + w.seed * 17);
+  var rng = DT.mulberry32(9000 + levelIdx * 131 + w.seed * 17 + w.variant * 977);
   /* Curated pool first (tagged in scenes.js); fall back to any mutable
      object with a gentle detail change if a scene ever runs short. */
   var pool = DT.shuffle(rng, w.objects.filter(function (o) { return o.mutType; }));
@@ -89,10 +116,21 @@ DT.startLevel = function (levelIdx, seed, keepScore) {
   w.found = w.diffs.map(function () { return false; });
   if (!keepScore) w.score = 0;
   w.streak = 0; w.bestStreak = 0; w.hearts = DT.HEARTS;
-  w.hints = DT.HINTS_PER_LEVEL; w.hintsUsed = 0; w.mistakes = 0;
-  w.timeLeft = meta.time; w.timeTotal = meta.time;
+  w.hints = mode.hints; w.hintsUsed = 0; w.mistakes = 0;
+  w.timeLeft = meta.time + mode.timeBonus;
+  w.timeTotal = w.timeLeft;
   w.hintIdx = -1; w.marks = []; w.particles = [];
-  w.feedback = 'Find ' + meta.diffs + ' differences!';
+  w.blinkHeld = false;
+  w.loupe.visible = false;
+  w.loupe.enabled = mode.loupe;
+  /* Deal the verdict: culprit + clue from the plate seed. */
+  var suspects = DT.SUSPECTS[meta.id];
+  var culprit = Math.abs(w.seed * 7 + levelIdx * 3 + w.variant * 5) % suspects.length;
+  w.verdict = {
+    suspects: suspects, culprit: culprit, clue: suspects[culprit].clue,
+    pick: -1, correct: false, bonus: 0
+  };
+  w.feedback = 'Find ' + meta.diffs + ' slips — then name the culprit!';
   w.feedbackUntil = w.t + 3;
   w.cursor = { panel: 0, x: 298, y: 280, visible: false };
   w.screen = 'playing';
@@ -127,7 +165,9 @@ DT.burst = function (panel, x, y) {
     });
   }
 };
-/* One guess at panel-local (x,y) on panel 0/1. Returns 'hit'|'miss'|'done'. */
+/* One guess at panel-local (x,y) on panel 0/1. Clicking through the
+   loupe lands here too: the lens is centred on the pointer, so the
+   magnified point and the guessed point are the same. */
 DT.guess = function (panel, x, y) {
   var w = DT.world;
   if (w.screen !== 'playing') return 'done';
@@ -172,6 +212,35 @@ DT.useHint = function () {
   DT.sound.hint();
   return true;
 };
+/* Blink comparator: while held, the right panel flashes between the
+   mutated picture and the original, so changed details jump. The
+   phase flips ~3x a second; release and picture B returns. */
+DT.blinkShowingOriginal = function () {
+  var w = DT.world;
+  if (!w.blinkHeld || !DT.modeById(w.mode).blink) return false;
+  return Math.floor(w.t * 2.8) % 2 === 0;
+};
+DT.setBlink = function (held) {
+  var w = DT.world;
+  w.blinkHeld = !!held && DT.modeById(w.mode).blink && w.screen === 'playing';
+  return w.blinkHeld;
+};
+/* Loupe: track the pointer over either panel; the renderer draws a
+   real 2.5x zoom of that panel's scene inside the lens. */
+DT.moveLoupe = function (gx, gy) {
+  var w = DT.world, panels = [DT.PANEL_AX, DT.PANEL_BX];
+  w.loupe.x = gx; w.loupe.y = gy;
+  w.loupe.visible = false;
+  if (!w.loupe.enabled || w.screen !== 'playing') return false;
+  for (var i = 0; i < 2; i++) {
+    var lx = gx - panels[i], ly = gy - DT.PANEL_Y;
+    if (lx >= 0 && lx <= DT.PANEL_W && ly >= 0 && ly <= DT.PANEL_H) {
+      w.loupe.panel = i; w.loupe.visible = true;
+      return true;
+    }
+  }
+  return false;
+};
 DT.levelStars = function () {
   var w = DT.world;
   var frac = w.timeTotal ? w.timeLeft / w.timeTotal : 0;
@@ -188,8 +257,26 @@ DT.finishLevel = function () {
   if (w.lastStars > w.stars[w.level]) w.stars[w.level] = w.lastStars;
   if (w.score > w.bestScore) w.bestScore = w.score;
   DT.saveSave();
-  w.screen = w.level >= DT.LEVELS.length - 1 ? 'campaign' : 'complete';
+  w.blinkHeld = false;
+  /* Every plate ends in a verdict before the result card. */
+  w.screen = 'verdict';
   DT.sound.win();
+};
+/* Accuse a suspect. Correct: +300 and the result card celebrates;
+   wrong: no bonus, and the card names who really did it. */
+DT.pickVerdict = function (idx) {
+  var w = DT.world, v = w.verdict;
+  if (w.screen !== 'verdict' || idx < 0 || idx >= v.suspects.length) return false;
+  v.pick = idx;
+  v.correct = idx === v.culprit;
+  v.bonus = v.correct ? 300 : 0;
+  w.score += v.bonus;
+  if (w.score > w.bestScore) w.bestScore = w.score;
+  DT.saveSave();
+  w.screen = (w.level >= DT.LEVELS.length - 1 && w.mode !== 'daily')
+    ? 'campaign' : 'complete';
+  if (v.correct) DT.sound.found(5); else DT.sound.miss();
+  return v.correct;
 };
 DT.tick = function (dt) {
   var w = DT.world;

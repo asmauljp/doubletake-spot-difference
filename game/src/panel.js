@@ -1,7 +1,9 @@
 'use strict';
-/* HUD chrome and screens: top bar, hero counter column, bottom bar,
-   title level cards and result overlays. Buttons register hit-rects
-   into DT.buttons each frame for input.js. */
+/* HUD chrome and screens: top bar (with the plate catalogue
+   numbers computed from config data), hero counter column, bottom
+   bar with the loupe/blink tool labels, title screen with mode
+   and variant selectors, and result overlays. Buttons register
+   hit-rects into DT.buttons each frame for input.js. */
 DT.buttons = [];
 DT.button = function (g, x, y, w, h, label, action, opts) {
   opts = opts || {};
@@ -9,6 +11,10 @@ DT.button = function (g, x, y, w, h, label, action, opts) {
   DT.rr(g, x, y + 3, w, h, 12, 'rgba(0,0,0,0.35)');
   DT.rr(g, x, y, w, h, 12, opts.fill || '#8c4a2a');
   DT.rr(g, x, y, w, h * 0.48, 12, 'rgba(255,255,255,0.16)');
+  if (opts.ring) {
+    g.beginPath(); g.roundRect(x, y, w, h, 12);
+    g.lineWidth = 3; g.strokeStyle = '#ffd977'; g.stroke();
+  }
   g.fillStyle = opts.ink || '#fff6e3';
   g.font = 'bold ' + (opts.size || 19) + 'px ' + DT.FONT;
   g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -46,14 +52,19 @@ DT.starShape = function (g, x, y, r, filled) {
 
 DT.drawTopBar = function (g) {
   var w = DT.world, meta = DT.LEVELS[w.level];
+  var mode = DT.modeById(w.mode), variant = DT.VARIANTS[w.variant];
   g.fillStyle = DT.grad(g, 0, DT.TOP_BAR, [[0, '#3a2415'], [1, '#241610']]);
   g.fillRect(0, 0, DT.W, DT.TOP_BAR);
   g.fillStyle = '#ffb52e'; g.fillRect(0, DT.TOP_BAR - 3, DT.W, 3);
-  /* logo: two overlapping rings */
-  g.beginPath(); g.arc(38, 36, 15, 0, 6.2832); g.lineWidth = 5; g.strokeStyle = '#ffb52e'; g.stroke();
-  g.beginPath(); g.arc(58, 36, 15, 0, 6.2832); g.lineWidth = 5; g.strokeStyle = '#19d3c5'; g.stroke();
-  DT.text(g, 'DOUBLETAKE', 84, 37, 27, '#fff6e3');
-  DT.text(g, 'LEVEL ' + (w.level + 1) + ' · ' + meta.name.toUpperCase(), 322, 37, 19, '#f2d492');
+  /* logo: two overlapping rings — the doubletake */
+  g.beginPath(); g.arc(38, 32, 14, 0, 6.2832); g.lineWidth = 5; g.strokeStyle = '#ffb52e'; g.stroke();
+  g.beginPath(); g.arc(57, 32, 14, 0, 6.2832); g.lineWidth = 5; g.strokeStyle = '#19d3c5'; g.stroke();
+  DT.text(g, 'DOUBLETAKE', 82, 30, 26, '#fff6e3');
+  /* catalogue numbers, computed from the plate data */
+  DT.text(g, DT.plateSummary(), 84, 57, 14.5, '#c9a878', 'left', 'normal');
+  DT.text(g, meta.name.toUpperCase(), 508, 30, 20, '#f2d492', 'center');
+  DT.text(g, mode.name + ' mode · ' + variant.name + ' variant · 7 slips',
+    508, 57, 14.5, '#c9a878', 'center', 'normal');
   DT.text(g, 'SCORE', 742, 22, 13, '#c9a878', 'center');
   DT.text(g, DT.fmtScore(w.score), 742, 48, 27, '#fff6e3', 'center');
   /* timer, pulses red under 20s */
@@ -93,6 +104,7 @@ DT.drawCounter = function (g) {
 };
 DT.drawBottomBar = function (g) {
   var w = DT.world, y = DT.H - DT.BOTTOM_BAR;
+  var mode = DT.modeById(w.mode);
   g.fillStyle = DT.grad(g, y, DT.H, [[0, '#2c1c10'], [1, '#1c1109']]);
   g.fillRect(0, y, DT.W, DT.BOTTOM_BAR);
   g.fillStyle = '#ffb52e'; g.fillRect(0, y, DT.W, 3);
@@ -100,54 +112,78 @@ DT.drawBottomBar = function (g) {
   DT.text(g, 'x' + w.streak, 118, y + 29, 28, w.streak >= 3 ? '#ffb52e' : '#fff6e3');
   for (var i = 0; i < DT.HEARTS; i++) DT.heart(g, 206 + i * 38, y + 29, 1.25, i < w.hearts);
   var fb = w.t < w.feedbackUntil ? w.feedback : '';
-  DT.text(g, fb, 640, y + 29, 23, '#ffd977', 'center');
-  DT.text(g, 'Click a difference · Arrows + Enter · H hint · P pause · M mute',
-    1252, y + 29, 16, '#c9a878', 'right', 'normal');
+  DT.text(g, fb, 560, y + 29, 22, '#ffd977', 'center');
+  /* the two tools, labelled with the mode's real availability;
+     the blink pill is a hold-button for mouse and touch */
+  var loupeLabel = mode.loupe ? 'LOUPE ' + DT.LOUPE_ZOOM.toFixed(1) + '×' : 'NO LOUPE';
+  DT.button(g, 772, y + 9, 150, 38, loupeLabel, 'loupeToggle',
+    { fill: mode.loupe && w.loupe.enabled ? '#8c6428' : '#5a4a3a', size: 16 });
+  DT.button(g, 934, y + 9, 176, 38,
+    mode.blink ? 'HOLD · BLINK' : 'NO BLINK', 'blinkHold',
+    { fill: w.blinkHeld ? '#19a398' : (mode.blink ? '#2e7d74' : '#5a4a3a'), size: 16 });
+  DT.text(g, 'H hint · P pause', 1252, y + 29, 14.5, '#c9a878', 'right', 'normal');
 };
 DT.overlayCard = function (g, title, lines, buttons) {
   /* Compact card, light dim: the finished scene stays bright and
-     readable behind the result (well under 35% of the frame). */
+     readable behind the result (well under 30% of the frame). */
   g.fillStyle = 'rgba(18,10,5,0.26)'; g.fillRect(0, 0, DT.W, DT.H);
-  var cw = 404, ch = 272, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 6;
+  var cw = 460, ch = 252 + lines.length * 14, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 6;
   DT.rr(g, x, y + 8, cw, ch, 22, 'rgba(0,0,0,0.4)');
   DT.rr(g, x, y, cw, ch, 22, 'rgba(44,28,16,0.96)');
   g.lineWidth = 3; g.strokeStyle = '#ffb52e';
   g.beginPath(); g.roundRect(x, y, cw, ch, 22); g.stroke();
-  DT.text(g, title, DT.W / 2, y + 44, 33, '#ffd977', 'center');
+  DT.text(g, title, DT.W / 2, y + 42, 32, '#ffd977', 'center');
   for (var i = 0; i < lines.length; i++)
-    DT.text(g, lines[i], DT.W / 2, y + 92 + i * 30, 20, '#fff6e3', 'center', 'normal');
-  var bw = 172, gap = 16, totalW = buttons.length * bw + (buttons.length - 1) * gap;
+    DT.text(g, lines[i], DT.W / 2, y + 92 + i * 29, i === 1 ? 20 : 19,
+      i === 1 ? '#a8f2ea' : '#fff6e3', 'center', i === 0 ? 'normal' : 'bold');
+  var bw = 180, gap = 16, totalW = buttons.length * bw + (buttons.length - 1) * gap;
   for (i = 0; i < buttons.length; i++)
-    DT.button(g, (DT.W - totalW) / 2 + i * (bw + gap), y + ch - 68, bw, 50,
-      buttons[i][0], buttons[i][1], { fill: i === 0 ? '#c2552e' : '#5a3d6e', size: 20 });
+    DT.button(g, (DT.W - totalW) / 2 + i * (bw + gap), y + ch - 66, bw, 50,
+      buttons[i][0], buttons[i][1], { fill: i === 0 ? '#c2552e' : '#5a3d6e', size: 19 });
   return { x: x, y: y, w: cw, h: ch };
 };
 DT.drawTitle = function (g) {
   var w = DT.world;
-  g.fillStyle = DT.grad(g, 0, DT.H, [[0, '#3a2415'], [0.6, '#241610'], [1, '#170f09']]);
+  g.fillStyle = DT.grad(g, 0, DT.H, [[0, '#17454a'], [0.55, '#241610'], [1, '#170f09']]);
   g.fillRect(0, 0, DT.W, DT.H);
-  g.beginPath(); g.arc(548, 84, 34, 0, 6.2832); g.lineWidth = 10; g.strokeStyle = '#ffb52e'; g.stroke();
-  g.beginPath(); g.arc(596, 84, 34, 0, 6.2832); g.lineWidth = 10; g.strokeStyle = '#19d3c5'; g.stroke();
-  DT.text(g, 'DOUBLETAKE', 640, 162, 64, '#fff6e3', 'center');
-  DT.text(g, 'Two pictures. A handful of sneaky differences. Spot them all before time runs out!',
-    640, 206, 20, '#f2d492', 'center', 'normal');
-  for (var i = 0; i < 6; i++) {
-    var cx = 56 + (i % 3) * 404, cy = 240 + Math.floor(i / 3) * 196;
-    DT.buttons.push({ x: cx, y: cy, w: 376, h: 176, action: 'level:' + i });
-    DT.rr(g, cx, cy + 5, 376, 176, 16, 'rgba(0,0,0,0.4)');
+  g.beginPath(); g.arc(548, 66, 30, 0, 6.2832); g.lineWidth = 9; g.strokeStyle = '#ffb52e'; g.stroke();
+  g.beginPath(); g.arc(592, 66, 30, 0, 6.2832); g.lineWidth = 9; g.strokeStyle = '#19d3c5'; g.stroke();
+  DT.text(g, 'DOUBLETAKE', 640, 132, 58, '#fff6e3', 'center');
+  DT.text(g, "The clockmaker's loupe: spot 7 slips per plate, blink-compare, name the culprit.",
+    640, 172, 20, '#f2d492', 'center', 'normal');
+  DT.text(g, DT.plateSummary() + ' · 6 dioramas × 4 variants',
+    640, 202, 18, '#a8f2ea', 'center');
+  /* mode selector: Classic / Blink / Loupe-only / Daily seeded */
+  for (var i = 0; i < DT.MODES.length; i++) {
+    var m = DT.MODES[i];
+    DT.button(g, 196 + i * 188, 224, 176, 44, m.name.toUpperCase(),
+      'mode:' + m.id,
+      { fill: w.mode === m.id ? '#c2552e' : '#5a3d6e', size: 17,
+        ring: w.mode === m.id });
+  }
+  DT.button(g, 952, 224, 196, 44,
+    'VARIANT: ' + DT.VARIANTS[w.variant].name.toUpperCase() + ' ▸',
+    'variantCycle', { fill: '#2e7d74', size: 16 });
+  for (i = 0; i < 6; i++) {
+    var cx = 56 + (i % 3) * 404, cy = 288 + Math.floor(i / 3) * 178;
+    DT.buttons.push({ x: cx, y: cy, w: 376, h: 162, action: 'level:' + i });
+    DT.rr(g, cx, cy + 5, 376, 162, 16, 'rgba(0,0,0,0.4)');
     g.save();
-    g.beginPath(); g.roundRect(cx, cy, 376, 176, 16); g.clip();
-    g.translate(cx + 8, cy - 8); g.scale(360 / DT.PANEL_W, 148 / DT.PANEL_H);
+    g.beginPath(); g.roundRect(cx, cy, 376, 162, 16); g.clip();
+    g.translate(cx + 8, cy - 8); g.scale(360 / DT.PANEL_W, 136 / DT.PANEL_H);
     DT.paintBackdrop(g, DT.LEVELS[i].id, w.t);
     var objs = DT.sceneObjects(DT.LEVELS[i].id);
     for (var j = 0; j < objs.length; j += 2) DT.drawObject(g, objs[j], w.t);
+    DT.drawVariantOverlay(g, w.variant, w.t);
     g.restore();
-    g.fillStyle = 'rgba(23,15,9,0.88)'; g.fillRect(cx, cy + 124, 376, 52);
-    DT.text(g, (i + 1) + '. ' + DT.LEVELS[i].name, cx + 16, cy + 143, 20, '#fff6e3');
-    DT.text(g, DT.LEVELS[i].diffs + ' differences · ' + DT.fmtTime(DT.LEVELS[i].time),
-      cx + 16, cy + 165, 15, '#c9a878', 'left', 'normal');
-    for (j = 0; j < 3; j++) DT.starShape(g, cx + 296 + j * 30, cy + 150, 12, j < w.stars[i]);
+    g.fillStyle = 'rgba(23,15,9,0.88)'; g.fillRect(cx, cy + 112, 376, 50);
+    DT.text(g, (i + 1) + '. ' + DT.LEVELS[i].name, cx + 16, cy + 130, 19, '#fff6e3');
+    DT.text(g, '7 slips · ' + DT.VARIANTS[w.variant].name + ' · ' +
+      DT.fmtTime(DT.LEVELS[i].time),
+      cx + 16, cy + 151, 14.5, '#c9a878', 'left', 'normal');
+    for (j = 0; j < 3; j++) DT.starShape(g, cx + 296 + j * 30, cy + 137, 12, j < w.stars[i]);
   }
-  DT.text(g, 'Best score ' + DT.fmtScore(w.bestScore) + '   ·   Click a scene to play',
-    640, 686, 18, '#c9a878', 'center', 'normal');
+  DT.text(g, 'Best score ' + DT.fmtScore(w.bestScore) +
+    '   ·   Move the loupe over a panel · Hold B to blink-compare · Click a plate to play',
+    640, 688, 17, '#c9a878', 'center', 'normal');
 };

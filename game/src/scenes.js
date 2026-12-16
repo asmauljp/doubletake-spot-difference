@@ -20,65 +20,49 @@ DT.grad = function (g, y0, y1, stops) {
 DT.sceneObjects = function (id) {
   var list = [], i, j, rng;
   if (id === 'atelier') {
-    /* COVER: one giant regulator clock centre-stage, twelve smaller
-       clocks in three sizes orbiting it — no wallpaper grid. A shelf
-       of parts below, then a real workbench with a sleeping cat. */
+    /* COVER v3: the clockmaker herself, waist-up at left, reaching
+       to set one giant regulator clock at right — two living focal
+       subjects against a dark teal wall, a sleeping cat below.
+       Seven smaller clocks orbit at three sizes; the shelf carries
+       six big varied objects, never a strip of icons. */
     var clocks = [
-      ['clockSq', 84, 96, 0.98, '#2e6d7a', 1.2, 'detail'],
-      ['clock', 188, 70, 0.76, '#7a3b4f', 3.1, 'color'],
-      ['clockSq', 408, 70, 0.88, '#3f6d8c', 5.4, 'detail'],
-      ['clock', 514, 96, 1.02, '#8c4a2a', 2.2, 'color'],
-      ['clock', 64, 216, 1.14, '#6d3a5e', 4.0, 'detail'],
-      ['clockSq', 152, 198, 0.72, '#4a7a4f', 0.7, 'color'],
-      ['clockSq', 446, 198, 0.72, '#b07a2a', 6.1, 'detail'],
-      ['clock', 532, 216, 0.92, '#2e7d74', 1.8, 'color'],
-      ['clock', 92, 318, 0.86, '#b07a2a', 2.9, 'detail'],
-      ['clockSq', 198, 314, 0.94, '#3f6d8c', 4.6, 'color'],
-      ['clock', 400, 318, 0.8, '#4a7a4f', 0.4, 'detail'],
-      ['clockSq', 506, 314, 1.08, '#7a3b4f', 5.9, 'color']
+      ['clockSq', 64, 96, 0.92, '#2e6d7a', 1.2, 'detail'],
+      ['clock', 292, 60, 0.72, '#7a3b4f', 3.1, 'color'],
+      ['clock', 458, 76, 0.8, '#3f6d8c', 5.4, 'detail'],
+      ['clock', 60, 226, 1.0, '#6d3a5e', 4.0, 'detail'],
+      ['clockSq', 542, 202, 0.9, '#2e7d74', 1.8, 'color'],
+      ['clock', 458, 322, 0.82, '#4a7a4f', 0.4, 'detail'],
+      ['clockSq', 54, 332, 0.84, '#b07a2a', 2.9, 'color']
     ];
     for (i = 0; i < clocks.length; i++) {
       var ck = clocks[i];
       list.push(M(O(ck[0], ck[1], ck[2], ck[3], ck[4], '#ffb52e', ck[5], true), ck[6]));
     }
-    list.push(M(O('gear', 150, 276, 0.84, '#c9973f', '#5a3d22', 1, true), 'detail'));
-    list.push(M(O('gear', 450, 276, 0.72, '#9aa7b4', '#5a3d22', 2, true), 'detail'));
-    list.push(O('gear', 34, 140, 0.52, '#b06a3a', '#5a3d22', 3, false));
-    list.push(O('gear', 564, 140, 0.52, '#c9973f', '#5a3d22', 4, false));
-    /* wall trinkets filling the gaps between clocks */
-    list.push(M(O('key', 118, 148, 0.86, '#c9973f', '#8c5a2a', 21, true), 'hide'));
-    list.push(M(O('frame', 482, 146, 0.8, '#7a3b4f', '#f2d492', 22, true), 'detail'));
-    list.push(O('gear', 238, 118, 0.46, '#9aa7b4', '#5a3d22', 23, false));
-    list.push(O('gear', 360, 118, 0.46, '#b06a3a', '#5a3d22', 24, false));
-    list.push(M(O('bell', 84, 272, 0.84, '#c9973f', '#8c5a2a', 25, true), 'hide'));
-    list.push(M(O('tool', 516, 272, 0.84, '#9aa7b4', '#5a3d22', 26, true), 'hide'));
-    list.push(M(O('lamp', 152, 38, 0.92, '#2e6d6a', '#ffd977', 1, true), 'detail'));
-    list.push(M(O('lamp', 446, 38, 0.92, '#8c3b2e', '#ffd977', 2, true), 'detail'));
-    /* the hero, drawn over the wall layer */
-    list.push(M(O('heroClock', 298, 178, 1.02, '#5a3620', '#d9a84e', 2.6, true), 'detail'));
-    /* shelf of parts (shelf plank painted at y=400 in the backdrop) */
-    list.push(M(O('books', 54, 376, 0.92, '#7a3b4f', '#3f6d8c', 1, true), 'detail'));
-    list.push(M(O('bottle', 118, 372, 0.95, '#3f7d6a', '#e8c84a', 2, true), 'color'));
-    list.push(M(O('candle', 166, 374, 0.98, '#f2e3c8', '#ffb52e', 3, true), 'detail'));
-    list.push(M(O('jar', 222, 374, 0.9, '#3f6d8c', '#f2d492', 4, true), 'detail'));
-    list.push(O('hourglass', 270, 372, 0.92, '#8c5a2a', '#e8c84a', 5, false));
-    list.push(M(O('key', 318, 380, 0.92, '#c9973f', '#8c5a2a', 6, true), 'hide'));
-    list.push(M(O('bell', 364, 376, 0.95, '#c9973f', '#8c5a2a', 7, true), 'hide'));
-    list.push(M(O('tool', 410, 376, 0.92, '#9aa7b4', '#5a3d22', 8, true), 'hide'));
-    list.push(M(O('cup', 458, 378, 0.95, '#c23b4e', '#f7ead2', 9, true), 'detail'));
-    list.push(M(O('plant', 532, 370, 0.98, '#b0552e', '#57a85e', 10, true), 'detail'));
-    /* workbench foreground: big sleeping cat, leaning gear, desk lamp */
-    list.push(M(O('books', 58, 486, 1.08, '#3f6d8c', '#e8c84a', 11, true), 'detail'));
-    list.push(M(O('sleepCat', 172, 474, 1.28, '#e8873a', '#f7ead2', 1, true), 'detail'));
-    list.push(M(O('candle', 268, 482, 1.05, '#f2e3c8', '#ffb52e', 12, true), 'detail'));
-    list.push(M(O('cup', 306, 496, 1.02, '#2e7d74', '#f7ead2', 13, true), 'color'));
-    list.push(O('hourglass', 344, 486, 1.0, '#8c5a2a', '#e8c84a', 14, false));
-    list.push(M(O('gear', 404, 480, 1.16, '#c9973f', '#5a3d22', 5, true), 'detail'));
-    list.push(M(O('key', 458, 504, 0.98, '#c9973f', '#8c5a2a', 15, true), 'hide'));
-    list.push(M(O('jar', 470, 474, 0.92, '#7a3b6a', '#f2d492', 16, true), 'color'));
-    list.push(M(O('deskLamp', 522, 452, 1.18, '#2e6d6a', '#ffd977', 1, true), 'detail'));
-    list.push(M(O('frame', 36, 430, 0.82, '#4a7a4f', '#bfe0e8', 1, true), 'detail'));
-    list.push(M(O('bottle', 562, 500, 0.92, '#3f7d6a', '#e8c84a', 17, true), 'color'));
+    list.push(M(O('gear', 348, 312, 0.8, '#c9973f', '#5a3d22', 1, true), 'detail'));
+    list.push(O('gear', 544, 118, 0.5, '#b06a3a', '#5a3d22', 4, false));
+    list.push(M(O('frame', 128, 58, 0.78, '#7a3b4f', '#f2d492', 22, true), 'detail'));
+    list.push(M(O('lamp', 216, 34, 0.9, '#2e6d6a', '#ffd977', 1, true), 'detail'));
+    list.push(M(O('lamp', 392, 32, 0.9, '#8c3b2e', '#ffd977', 2, true), 'detail'));
+    /* the hero clock — never mutated: its hands stay honest */
+    list.push(O('heroClock', 392, 182, 1.06, '#5a3620', '#d9a84e', 2.6, false));
+    /* the clockmaker, arm over the hero's rim, gear in hand;
+       her scarf is the mutation, origin on the scarf itself */
+    list.push(M(O('clockmaker', 168, 242, 0.88, '#c23b4e', '#d9a84e', 1, true), 'color'));
+    /* shelf of six big objects (plank painted at y=392) */
+    list.push(M(O('books', 54, 366, 1.18, '#7a3b4f', '#3f6d8c', 1, true), 'detail'));
+    list.push(M(O('globe', 292, 352, 1.08, '#2e7d8c', '#c9973f', 2, true), 'detail'));
+    list.push(M(O('bottle', 358, 362, 1.12, '#3f7d6a', '#e8c84a', 3, true), 'color'));
+    list.push(M(O('candle', 408, 364, 1.05, '#f2e3c8', '#ffb52e', 4, true), 'detail'));
+    list.push(M(O('plant', 466, 356, 1.18, '#b0552e', '#57a85e', 5, true), 'detail'));
+    list.push(M(O('jar', 538, 360, 1.08, '#7a3b6a', '#f2d492', 6, true), 'color'));
+    /* workbench foreground: big sleeping cat, leaning gear, lamp */
+    list.push(M(O('books', 56, 488, 1.12, '#3f6d8c', '#e8c84a', 11, true), 'detail'));
+    list.push(M(O('sleepCat', 212, 476, 1.34, '#e8873a', '#f7ead2', 1, true), 'detail'));
+    list.push(M(O('candle', 332, 484, 1.08, '#f2e3c8', '#ffb52e', 12, true), 'detail'));
+    list.push(M(O('cup', 372, 500, 1.04, '#2e7d74', '#f7ead2', 13, true), 'color'));
+    list.push(M(O('gear', 428, 482, 1.2, '#c9973f', '#5a3d22', 5, true), 'detail'));
+    list.push(M(O('jar', 486, 488, 0.98, '#3f6d8c', '#f2d492', 16, true), 'color'));
+    list.push(M(O('deskLamp', 538, 454, 1.2, '#2e6d6a', '#ffd977', 1, true), 'detail'));
   } else if (id === 'vineyard') {
     /* Low sunrise + stone hut as heroes; vine rows converge in
        perspective, clusters growing toward the foreground barrels. */
@@ -264,81 +248,116 @@ DT.vignette = function (g, W, H, strength) {
 DT.paintBackdrop = function (g, id, t) {
   var W = DT.PANEL_W, H = DT.PANEL_H, i, j;
   if (id === 'atelier') {
-    /* plank wall with trim rails, round window light, two shelves,
-       and a workbench with a real top surface and drawer front */
-    g.fillStyle = DT.grad(g, 0, H, [[0, '#54341e'], [0.55, '#684226'], [1, '#40260f']]);
+    /* Chiaroscuro atelier: dark teal panelled wall so the cream
+       hero dial, the clockmaker's skin and scarf and the orange
+       cat all jump forward; a round window throws one warm
+       diagonal shaft with dust motes across the hero clock. */
+    g.fillStyle = DT.grad(g, 0, H, [[0, '#17454a'], [0.55, '#123a40'], [1, '#0b272c']]);
     g.fillRect(0, 0, W, H);
-    for (i = 0; i < 9; i++) {
-      g.fillStyle = i % 2 ? 'rgba(255,205,140,0.055)' : 'rgba(0,0,0,0.11)';
-      g.fillRect(i * 67, 0, 67, 448);
-      g.fillStyle = 'rgba(24,12,4,0.55)'; g.fillRect(i * 67, 0, 2.4, 448);
-      g.fillStyle = 'rgba(255,220,170,0.10)'; g.fillRect(i * 67 + 2.4, 0, 1.6, 448);
-      for (j = 0; j < 4; j++) /* plank knots */
-        DT.ell(g, i * 67 + 18 + ((i * 29 + j * 41) % 34), 60 + j * 104 + (i % 3) * 17,
-          3.4, 5, 'rgba(30,16,6,0.35)');
+    for (i = 0; i < 6; i++) { /* wall panels, alternating depth */
+      g.fillStyle = i % 2 ? 'rgba(255,235,200,0.045)' : 'rgba(0,0,0,0.13)';
+      g.fillRect(10 + i * 98, 16, 88, 376);
+      g.strokeStyle = 'rgba(6,24,26,0.65)'; g.lineWidth = 2.6;
+      g.strokeRect(10 + i * 98, 16, 88, 376);
+      g.strokeStyle = 'rgba(160,220,205,0.13)'; g.lineWidth = 1.4;
+      g.strokeRect(14 + i * 98, 20, 80, 368);
     }
-    /* round window, top right, throwing a soft diagonal of daylight */
-    var winGlow = g.createRadialGradient(528, 66, 8, 528, 66, 150);
-    winGlow.addColorStop(0, 'rgba(255,232,180,0.5)');
+    /* left side falls into shadow; the window side glows */
+    var shadeL = g.createLinearGradient(0, 0, W, 0);
+    shadeL.addColorStop(0, 'rgba(4,16,18,0.42)');
+    shadeL.addColorStop(0.45, 'rgba(4,16,18,0)');
+    shadeL.addColorStop(1, 'rgba(255,205,120,0.10)');
+    g.fillStyle = shadeL; g.fillRect(0, 0, W, 448);
+    /* round window, top right, with a warm diagonal light shaft */
+    var winGlow = g.createRadialGradient(524, 64, 8, 524, 64, 170);
+    winGlow.addColorStop(0, 'rgba(255,232,180,0.55)');
     winGlow.addColorStop(1, 'rgba(255,232,180,0)');
-    g.fillStyle = winGlow; g.beginPath(); g.arc(528, 66, 150, 0, 6.2832); g.fill();
+    g.fillStyle = winGlow; g.beginPath(); g.arc(524, 64, 170, 0, 6.2832); g.fill();
     g.save();
-    g.beginPath(); g.moveTo(492, 30); g.lineTo(566, 96); g.lineTo(330, 448);
+    g.beginPath(); g.moveTo(486, 26); g.lineTo(562, 100); g.lineTo(360, 448);
     g.lineTo(120, 448); g.closePath();
-    var shaft = g.createLinearGradient(540, 40, 220, 448);
-    shaft.addColorStop(0, 'rgba(255,228,170,0.20)');
-    shaft.addColorStop(1, 'rgba(255,228,170,0.015)');
+    var shaft = g.createLinearGradient(530, 40, 240, 448);
+    shaft.addColorStop(0, 'rgba(255,228,170,0.26)');
+    shaft.addColorStop(1, 'rgba(255,228,170,0.02)');
     g.fillStyle = shaft; g.fill();
     g.restore();
-    DT.circ(g, 552, 48, 31, '#2e1a0e');
-    DT.circ(g, 552, 48, 26.4, DT.grad(g, 22, 74, [[0, '#fff6dc'], [1, '#e8b46e']]));
-    DT.ln(g, 526, 48, 578, 48, 3.6, '#2e1a0e');
-    DT.ln(g, 552, 22, 552, 74, 3.6, '#2e1a0e');
-    g.beginPath(); g.arc(552, 48, 28.8, 0, 6.2832);
-    g.lineWidth = 2.6; g.strokeStyle = '#c9973f'; g.stroke();
-    /* warm halo where the hero clock hangs */
-    var heroGlow = g.createRadialGradient(298, 178, 40, 298, 178, 235);
-    heroGlow.addColorStop(0, 'rgba(255,196,96,0.30)');
-    heroGlow.addColorStop(1, 'rgba(255,196,96,0)');
-    g.fillStyle = heroGlow; g.beginPath(); g.arc(298, 178, 235, 0, 6.2832); g.fill();
-    /* trim rails + wainscot line */
-    g.fillStyle = '#33200f'; g.fillRect(0, 0, W, 12);
-    g.fillStyle = 'rgba(255,205,140,0.28)'; g.fillRect(0, 12, W, 2.4);
-    g.fillStyle = '#3a2412'; g.fillRect(0, 404, W, 44);
-    g.fillStyle = 'rgba(255,205,140,0.20)'; g.fillRect(0, 404, W, 2.4);
-    for (i = 0; i < 6; i++) {
-      g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2.4;
-      g.strokeRect(14 + i * 98, 412, 84, 28);
+    for (i = 0; i < 34; i++) { /* dust motes drifting in the shaft */
+      var mx = 150 + (i * 67) % 390, my = 60 + (i * 89) % 360;
+      var drift = Math.sin(t * 0.7 + i * 1.7) * 3;
+      DT.circ(g, mx + drift, my, 1.3 + (i % 3) * 0.8,
+        'rgba(255,238,190,' + (0.25 + (i % 4) * 0.13) + ')');
     }
-    /* shelf the parts sit on, with brackets and a contact shadow */
-    g.fillStyle = 'rgba(0,0,0,0.38)'; g.fillRect(0, 408, W, 12);
-    g.fillStyle = '#7a4e2c'; g.fillRect(0, 396, W, 10);
-    g.fillStyle = '#96683a'; g.fillRect(0, 396, W, 3.4);
-    for (i = 0; i < 5; i++) DT.tri(g, 44 + i * 128, 406, 44 + i * 128, 428, 66 + i * 128, 406, '#33200f');
-    /* workbench: perspective top, then drawer front */
+    DT.circ(g, 524, 64, 43, '#2e1a0e');
+    DT.circ(g, 524, 64, 37, DT.grad(g, 27, 101, [[0, '#fff6dc'], [1, '#e8b46e']]));
+    DT.ln(g, 487, 64, 561, 64, 4.4, '#2e1a0e');
+    DT.ln(g, 524, 27, 524, 101, 4.4, '#2e1a0e');
+    g.beginPath(); g.arc(524, 64, 40, 0, 6.2832);
+    g.lineWidth = 3; g.strokeStyle = '#c9973f'; g.stroke();
+    DT.ell(g, 510, 48, 13, 7, 'rgba(255,255,255,0.55)', -0.6);
+    /* strong gold halo where the hero clock hangs */
+    var heroGlow = g.createRadialGradient(392, 182, 40, 392, 182, 245);
+    heroGlow.addColorStop(0, 'rgba(255,196,96,0.38)');
+    heroGlow.addColorStop(0.6, 'rgba(255,170,80,0.14)');
+    heroGlow.addColorStop(1, 'rgba(255,170,80,0)');
+    g.fillStyle = heroGlow; g.beginPath(); g.arc(392, 182, 245, 0, 6.2832); g.fill();
+    /* trim rail + shelf the big objects sit on, with brackets */
+    g.fillStyle = '#0a2226'; g.fillRect(0, 0, W, 12);
+    g.fillStyle = 'rgba(255,205,140,0.30)'; g.fillRect(0, 12, W, 2.4);
+    g.fillStyle = 'rgba(0,0,0,0.42)'; g.fillRect(0, 404, W, 14);
+    g.fillStyle = '#7a4e2c'; g.fillRect(0, 392, W, 11);
+    g.fillStyle = '#a8743f'; g.fillRect(0, 392, W, 3.6);
+    for (i = 0; i < 5; i++) DT.tri(g, 44 + i * 128, 403, 44 + i * 128, 426, 68 + i * 128, 403, '#33200f');
+    g.fillStyle = '#3a2412'; g.fillRect(0, 418, W, 30);
+    for (i = 0; i < 6; i++) {
+      g.strokeStyle = 'rgba(0,0,0,0.4)'; g.lineWidth = 2.2;
+      g.strokeRect(14 + i * 98, 424, 84, 18);
+    }
+    /* workbench: warm top surface, then a drawer front with brass
+       label plates, ring handles and one drawer open on gears */
     g.beginPath(); g.moveTo(0, 448); g.lineTo(W, 448); g.lineTo(W, 502); g.lineTo(0, 502);
     g.closePath();
-    g.fillStyle = DT.grad(g, 448, 502, [[0, '#a8743f'], [0.4, '#96683a'], [1, '#7a4e2c']]);
+    g.fillStyle = DT.grad(g, 448, 502, [[0, '#b07f46'], [0.4, '#96683a'], [1, '#7a4e2c']]);
     g.fill();
     for (i = 0; i < 5; i++) {
       g.strokeStyle = 'rgba(58,34,14,0.5)'; g.lineWidth = 2;
       g.beginPath(); g.moveTo(0, 460 + i * 10); g.lineTo(W, 460 + i * 10); g.stroke();
     }
-    g.fillStyle = 'rgba(255,228,180,0.20)'; g.fillRect(0, 448, W, 4);
-    g.fillStyle = '#5a3620'; g.fillRect(0, 502, W, 58);
-    g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, 502, W, 5);
+    g.fillStyle = 'rgba(255,228,180,0.22)'; g.fillRect(0, 448, W, 4);
+    g.fillStyle = '#4a2c16'; g.fillRect(0, 502, W, 58);
+    g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 502, W, 5);
     for (i = 0; i < 4; i++) {
-      DT.rr(g, 18 + i * 148, 514, 128, 36, 6, '#4a2c16');
-      g.beginPath(); g.roundRect(18 + i * 148, 514, 128, 36, 6);
-      g.lineWidth = 2; g.strokeStyle = 'rgba(255,205,140,0.25)'; g.stroke();
-      DT.ell(g, 82 + i * 148, 532, 13, 4.4, '#c9973f');
+      var dx = 16 + i * 148;
+      if (i === 2) { /* the open drawer, full of spare gears */
+        DT.rr(g, dx, 510, 132, 42, 6, '#241307');
+        DT.rr(g, dx + 4, 514, 124, 30, 5, '#5a3a20');
+        for (j = 0; j < 4; j++) {
+          var gx2 = dx + 24 + j * 30, gy2 = 530 + (j % 2) * 6;
+          DT.circ(g, gx2, gy2, 11, j % 2 ? '#c9973f' : '#9aa7b4');
+          DT.circ(g, gx2, gy2, 4.4, '#33241a');
+          for (var tk = 0; tk < 6; tk++) {
+            var ta2 = tk * Math.PI / 3 + j;
+            DT.circ(g, gx2 + Math.cos(ta2) * 11.6, gy2 + Math.sin(ta2) * 11.6,
+              2.6, j % 2 ? '#c9973f' : '#9aa7b4');
+          }
+        }
+        DT.rr(g, dx - 2, 542, 136, 14, 5, '#6e4a26');
+        DT.ell(g, dx + 66, 549, 13, 3.6, '#d9a84e');
+      } else {
+        DT.rr(g, dx, 514, 132, 38, 6, '#5a3620');
+        g.beginPath(); g.roundRect(dx, 514, 132, 38, 6);
+        g.lineWidth = 2; g.strokeStyle = 'rgba(255,205,140,0.28)'; g.stroke();
+        DT.rr(g, dx + 42, 520, 48, 13, 3, '#c9973f');   /* label plate */
+        DT.rr(g, dx + 48, 524.5, 36, 4, 2, '#7a5a24');
+        g.beginPath(); g.arc(dx + 66, 543, 6.4, 0, Math.PI);
+        g.lineWidth = 3; g.strokeStyle = '#d9a84e'; g.stroke(); /* ring pull */
+      }
     }
-    DT.vignette(g, W, H, 0.34);
+    DT.vignette(g, W, H, 0.4);
   } else if (id === 'vineyard') {
     /* dawn sky, big low sun with rays, layered clouds and hills,
        a stone hut twice the old size, converging vine rows */
-    g.fillStyle = DT.grad(g, 0, H, [[0, '#ffe7bd'], [0.34, '#ffc98a'],
-      [0.58, '#e89a5e'], [1, '#8c6238']]);
+    g.fillStyle = DT.grad(g, 0, H, [[0, '#8fb8cc'], [0.3, '#f2c98e'],
+      [0.55, '#eda06a'], [1, '#8c6238']]);
     g.fillRect(0, 0, W, H);
     var sunX = 452, sunY = 196;
     g.save(); g.translate(sunX, sunY);
@@ -358,8 +377,13 @@ DT.paintBackdrop = function (g, id, t) {
     sg.addColorStop(0.34, 'rgba(255,214,130,0.8)');
     sg.addColorStop(1, 'rgba(255,190,100,0)');
     g.fillStyle = sg; g.beginPath(); g.arc(sunX, sunY, 165, 0, 6.2832); g.fill();
-    DT.circ(g, sunX, sunY, 56, '#fff3c8');
-    DT.circ(g, sunX, sunY, 49, '#ffedb8');
+    /* layered sun: amber corona ring, gold disc, white-hot core */
+    DT.circ(g, sunX, sunY, 62, 'rgba(255,158,64,0.55)');
+    DT.circ(g, sunX, sunY, 55, '#ffcf7a');
+    DT.circ(g, sunX, sunY, 47, '#ffe9ae');
+    DT.circ(g, sunX - 8, sunY - 10, 30, '#fff6d8');
+    g.beginPath(); g.arc(sunX, sunY, 58, 0, 6.2832);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,190,100,0.35)'; g.stroke();
     /* far + near hills, graded */
     g.fillStyle = '#b07a68';
     g.beginPath(); g.moveTo(0, 292);
@@ -426,6 +450,16 @@ DT.paintBackdrop = function (g, id, t) {
     for (i = 0; i < 30; i++)
       DT.ell(g, (i * 113) % W, 368 + (i * 47) % 180, 5 + (i % 3) * 2.4, 2.8,
         'rgba(196,164,124,0.5)');
+    /* curved plough furrows sweeping across the soil, lit crests */
+    for (i = 0; i < 6; i++) {
+      var fy = 372 + i * 34;
+      g.strokeStyle = 'rgba(66,40,20,0.5)'; g.lineWidth = 5;
+      g.beginPath(); g.moveTo(-10, fy + 18);
+      g.quadraticCurveTo(W * 0.42, fy - 22, W + 10, fy + 8); g.stroke();
+      g.strokeStyle = 'rgba(255,214,150,0.28)'; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(-10, fy + 13);
+      g.quadraticCurveTo(W * 0.42, fy - 27, W + 10, fy + 3); g.stroke();
+    }
     g.fillStyle = DT.grad(g, 452, H, [[0, 'rgba(70,44,20,0)'], [1, 'rgba(52,32,14,0.5)']]);
     g.fillRect(0, 452, W, 108);
     DT.vignette(g, W, H, 0.22);
@@ -502,10 +536,20 @@ DT.paintBackdrop = function (g, id, t) {
     halo2.addColorStop(0, 'rgba(255,240,200,0.5)');
     halo2.addColorStop(1, 'rgba(255,240,200,0)');
     g.fillStyle = halo2; g.beginPath(); g.arc(moonX, moonY, 150, 0, 6.2832); g.fill();
-    DT.circ(g, moonX, moonY, 52, '#f9efd8');
-    DT.circ(g, moonX - 14, moonY - 10, 8, 'rgba(214,192,150,0.6)');
-    DT.circ(g, moonX + 16, moonY + 18, 6, 'rgba(214,192,150,0.55)');
-    DT.circ(g, moonX - 22, moonY - 16, 44, '#232c56'); /* bite -> crescent */
+    /* a clean crescent cut from two arcs — no dark disc pasted
+       over the sky, so the horns stay sharp against the stars */
+    g.beginPath();
+    g.arc(moonX, moonY, 52, Math.PI * 0.32, Math.PI * 1.68, false);
+    g.arc(moonX - 26, moonY - 4, 44, Math.PI * 1.62, Math.PI * 0.38, true);
+    g.closePath();
+    var moonG = g.createRadialGradient(moonX + 18, moonY - 14, 6, moonX, moonY, 56);
+    moonG.addColorStop(0, '#fff8e2'); moonG.addColorStop(1, '#eed9a8');
+    g.fillStyle = moonG; g.fill();
+    g.beginPath();
+    g.arc(moonX, moonY, 52, Math.PI * 0.32, Math.PI * 1.68, false);
+    g.lineWidth = 2.4; g.strokeStyle = 'rgba(255,244,205,0.85)'; g.stroke();
+    DT.circ(g, moonX + 26, moonY + 22, 5.4, 'rgba(214,192,150,0.5)');
+    DT.circ(g, moonX + 34, moonY - 18, 4, 'rgba(214,192,150,0.45)');
     var dune = function (y, col, amp, tex) {
       g.fillStyle = col; g.beginPath(); g.moveTo(0, y);
       g.quadraticCurveTo(150, y - amp, 320, y - amp * 0.3);
@@ -519,9 +563,17 @@ DT.paintBackdrop = function (g, id, t) {
         g.stroke();
       }
     };
-    dune(292, '#c98a54', 56, 'rgba(140,90,44,0.35)');
-    dune(372, '#e0aa68', 46, 'rgba(160,106,52,0.32)');
-    dune(462, '#f0c488', 36, 'rgba(178,124,62,0.30)');
+    dune(292, '#b87a4c', 56, 'rgba(110,66,32,0.45)');
+    dune(372, '#d99e5e', 46, 'rgba(140,88,42,0.42)');
+    dune(462, '#eebd82', 36, 'rgba(160,108,54,0.4)');
+    /* moonlit crest lines along each dune ridge */
+    g.strokeStyle = 'rgba(255,238,196,0.5)'; g.lineWidth = 2.6;
+    [[292, 56], [372, 46], [462, 36]].forEach(function (d2) {
+      g.beginPath(); g.moveTo(0, d2[0]);
+      g.quadraticCurveTo(150, d2[0] - d2[1], 320, d2[0] - d2[1] * 0.3);
+      g.quadraticCurveTo(470, d2[0] + d2[1] * 0.5, W, d2[0] - d2[1] * 0.4);
+      g.stroke();
+    });
     /* long palm shadows raking across the front dune */
     g.save(); g.globalAlpha = 0.17; g.fillStyle = '#5a3418';
     g.beginPath(); g.moveTo(96, 392); g.lineTo(300, 472); g.lineTo(324, 488);
@@ -533,9 +585,10 @@ DT.paintBackdrop = function (g, id, t) {
     DT.ell(g, 272, 362, 132, 34, '#256f8c');
     DT.ell(g, 272, 356, 114, 27, '#35a4c4');
     DT.ell(g, 272, 352, 92, 20, '#4cc0dc');
-    for (i = 0; i < 6; i++)
-      DT.ell(g, 392 - i * 7, 340 + i * 6.4, 20 - i * 1.8, 2.8,
-        'rgba(255,244,205,' + (0.75 - i * 0.1) + ')');
+    for (i = 0; i < 7; i++) /* the moon's glitter path on the water */
+      DT.ell(g, 398 - i * 8, 338 + i * 6.2, 24 - i * 2.2, 3.1,
+        'rgba(255,246,212,' + (0.9 - i * 0.11) + ')');
+    DT.ell(g, 404, 336, 15, 4.4, 'rgba(255,252,230,0.95)');
     g.strokeStyle = 'rgba(255,255,255,0.55)'; g.lineWidth = 2.4;
     for (i = 0; i < 3; i++) {
       g.beginPath();
@@ -618,7 +671,13 @@ DT.paintBackdrop = function (g, id, t) {
     /* sunset sky, canopy, and a big detailed locomotive: boiler,
        dome, cab, cowcatcher, spoked wheels on the rails, carriage
        behind, platform with benches in front */
-    g.fillStyle = DT.grad(g, 0, H, [[0, '#f7cf96'], [0.42, '#eda06e'], [1, '#96604a']]);
+    g.fillStyle = DT.grad(g, 0, H, [[0, '#5a4a7c'], [0.34, '#c96a5e'],
+      [0.58, '#eda06e'], [1, '#96604a']]);
+    for (i = 0; i < 5; i++) { /* dusk cloud bands, lit from below */
+      var cy2 = 26 + i * 24;
+      DT.ell(g, 90 + i * 118, cy2, 74, 10, 'rgba(70,52,92,0.55)');
+      DT.ell(g, 90 + i * 118, cy2 + 7, 64, 6, 'rgba(255,190,130,0.5)');
+    }
     g.fillRect(0, 0, W, H);
     var sg2 = g.createRadialGradient(86, 72, 6, 86, 72, 120);
     sg2.addColorStop(0, 'rgba(255,244,200,0.95)');
@@ -704,5 +763,51 @@ DT.paintBackdrop = function (g, id, t) {
     DT.ln(g, 406, 437, 406, 458, 6, '#33200f'); DT.ln(g, 490, 437, 490, 458, 6, '#33200f');
     DT.vignette(g, W, H, 0.2);
     void t;
+  }
+};
+
+/* Variant overlay: each time-of-day variant repaints the plate
+   with its own palette wash and drifting props — dawn dust motes,
+   midday sparkles, dusk falling leaves, midnight fireflies and
+   stars. Identical on both panels; only mutations differ. */
+DT.drawVariantOverlay = function (g, variantIdx, t) {
+  var W = DT.PANEL_W, H = DT.PANEL_H, i;
+  var variant = DT.VARIANTS[variantIdx] || DT.VARIANTS[0];
+  g.fillStyle = variant.tint;
+  g.fillRect(0, 0, W, H);
+  if (variant.prop === 'motes') {
+    for (i = 0; i < 26; i++) {
+      var mx = (i * 83) % W, my = (i * 61) % 380;
+      DT.circ(g, mx + Math.sin(t * 0.8 + i * 2.1) * 4, my,
+        1.4 + (i % 3) * 0.8, 'rgba(255,238,190,' + (0.3 + (i % 4) * 0.14) + ')');
+    }
+  } else if (variant.prop === 'sparkles') {
+    for (i = 0; i < 20; i++) {
+      var sx = (i * 97) % W, sy = 30 + (i * 73) % 330;
+      var tw = 0.5 + Math.abs(Math.sin(t * 2.4 + i * 1.9)) * 0.5;
+      DT.ln(g, sx - 5 * tw, sy, sx + 5 * tw, sy, 1.8, 'rgba(255,252,220,0.8)');
+      DT.ln(g, sx, sy - 5 * tw, sx, sy + 5 * tw, 1.8, 'rgba(255,252,220,0.8)');
+    }
+  } else if (variant.prop === 'leaves') {
+    for (i = 0; i < 22; i++) {
+      var lx = (i * 79 + Math.sin(t * 0.9 + i) * 14 + W) % W;
+      var ly = (i * 67 + t * 14) % 460;
+      DT.ell(g, lx, ly, 6.4, 3.4,
+        ['#e8873a', '#c2552e', '#e8b84a'][i % 3], t * 1.2 + i);
+    }
+  } else { /* fireflies + stars for midnight */
+    for (i = 0; i < 40; i++)
+      DT.circ(g, (i * 149) % W, (i * 83) % 250, 0.9 + (i % 3) * 0.6,
+        'rgba(255,250,230,' + (0.4 + (i % 5) * 0.12) + ')');
+    for (i = 0; i < 18; i++) {
+      var fx = (i * 89) % W, fy = 300 + (i * 53) % 220;
+      var glow = 0.35 + Math.abs(Math.sin(t * 1.8 + i * 2.4)) * 0.6;
+      var fg = g.createRadialGradient(fx, fy, 1, fx, fy, 13);
+      fg.addColorStop(0, 'rgba(255,240,160,' + glow + ')');
+      fg.addColorStop(1, 'rgba(255,240,160,0)');
+      g.fillStyle = fg;
+      g.beginPath(); g.arc(fx, fy, 13, 0, 6.2832); g.fill();
+      DT.circ(g, fx, fy, 2, 'rgba(255,248,190,' + glow + ')');
+    }
   }
 };

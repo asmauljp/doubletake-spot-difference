@@ -207,6 +207,141 @@ DT.drawObject = function (g, o, t) {
     DT.ell(g, 17, 13, 4.6, 3, 'rgba(232,120,130,0.4)');   /* cheeks */
     DT.ell(g, 49, 13, 4.6, 3, 'rgba(232,120,130,0.4)');
     break; }
+  case 'clockmaker': {
+    /* THE second cover subject: the clockmaker herself, waist-up
+       behind the shelf, one arm reaching to set the hero clock.
+       Origin sits on her scarf — the fair mutation is the scarf
+       changing to a cousin colour (o.c), never her face or hands.
+       Flat layered illustration: grey bun, spectacles, a brass
+       loupe flipped up on a headband, beard-grey moustache, teal
+       vest, tan apron with tools in the pocket. */
+    DT.ell(g, 10, 44, 76, 118, 'rgba(8,20,20,0.34)'); /* wall shadow */
+    /* left arm down, holding a pocket watch */
+    DT.ln(g, -46, 36, -74, 88, 27, '#24565c');
+    DT.ln(g, -74, 88, -60, 124, 17, '#f0c297');
+    DT.circ(g, -58, 128, 12, '#f0c297');
+    DT.ln(g, -58, 118, -52, 138, 2.4, '#c9973f');
+    DT.circ(g, -50, 148, 14, '#c9973f'); DT.circ(g, -50, 148, 10.6, '#fdf0d2');
+    DT.ln(g, -50, 148, -50, 141, 2.2, '#33241a');
+    DT.ln(g, -50, 148, -45, 151, 2.2, '#33241a');
+    /* torso: cream shirt, teal vest, tan apron */
+    g.beginPath();
+    g.moveTo(-58, 22); g.quadraticCurveTo(0, 4, 58, 22);
+    g.lineTo(68, 162); g.lineTo(-68, 162); g.closePath();
+    g.fillStyle = '#24565c'; g.fill();
+    g.beginPath();
+    g.moveTo(-30, 16); g.quadraticCurveTo(0, 30, 30, 16);
+    g.lineTo(38, 162); g.lineTo(-38, 162); g.closePath();
+    g.fillStyle = '#f2e3c8'; g.fill();
+    DT.rr(g, -40, 58, 80, 104, 8, '#c9a06a');          /* apron */
+    DT.rr(g, -40, 58, 80, 12, 6, '#b58c52');
+    DT.ln(g, -30, 58, -18, 24, 7, '#b58c52');          /* straps */
+    DT.ln(g, 30, 58, 18, 24, 7, '#b58c52');
+    g.save(); g.setLineDash([5, 5]);
+    g.beginPath(); g.roundRect(-34, 66, 68, 90, 6);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(90,58,28,0.55)'; g.stroke();
+    g.restore();
+    DT.rr(g, -24, 116, 48, 34, 5, '#b58c52');          /* pocket */
+    DT.ln(g, -12, 116, -16, 96, 5, '#8c3b2e');         /* screwdriver */
+    DT.circ(g, 8, 104, 10, '#c9973f');                 /* pocket gear */
+    DT.circ(g, 8, 104, 4, '#8c6428');
+    DT.ln(g, 20, 116, 26, 98, 4.4, '#9aa7b4');         /* tweezers */
+    for (var bt = 0; bt < 3; bt++) DT.circ(g, -48, 52 + bt * 30, 3.6, '#d9a84e');
+    /* neck + scarf (the mutation site) */
+    DT.rr(g, -13, -26, 26, 30, 8, '#e8b184');
+    DT.ell(g, 0, 2, 34, 15, c);
+    DT.ell(g, 0, -2, 34, 12, DT.shade(c, 1.12));
+    DT.circ(g, -16, 10, 10, DT.shade(c, 0.88));        /* knot */
+    g.beginPath(); g.moveTo(-22, 14); g.lineTo(-4, 14);
+    g.lineTo(-8, 58); g.lineTo(-24, 52); g.closePath();
+    g.fillStyle = c; g.fill();                          /* scarf tail */
+    DT.ln(g, -21, 30, -7, 32, 4, DT.shade(c, 0.72));
+    DT.ln(g, -20, 44, -8, 46, 4, DT.shade(c, 0.72));
+    /* head: warm skin, grey bun and side hair */
+    DT.circ(g, -37, -68, 9, '#f0c297'); DT.circ(g, 37, -68, 9, '#f0c297');
+    DT.circ(g, 0, -70, 37, '#f0c297');
+    DT.circ(g, -36, -100, 15, '#cfc8b8');              /* twin buns */
+    DT.circ(g, 36, -100, 15, '#cfc8b8');
+    DT.circ(g, -40, -104, 8, '#e2dccb');
+    DT.circ(g, 32, -104, 8, '#e2dccb');
+    g.beginPath(); g.arc(0, -74, 37.5, Math.PI * 1.02, Math.PI * 1.98);
+    g.lineWidth = 15; g.strokeStyle = '#cfc8b8'; g.stroke(); /* hair cap */
+    DT.ell(g, -34, -78, 9, 17, '#cfc8b8');
+    DT.ell(g, 34, -78, 9, 17, '#cfc8b8');
+    /* beard + moustache frame the jaw, mouth stays readable */
+    g.beginPath();
+    g.moveTo(-33, -62); g.quadraticCurveTo(-30, -28, 0, -20);
+    g.quadraticCurveTo(30, -28, 33, -62);
+    g.quadraticCurveTo(18, -44, 0, -44);
+    g.quadraticCurveTo(-18, -44, -33, -62); g.closePath();
+    g.fillStyle = '#d8d2c4'; g.fill();
+    DT.ell(g, -11, -48, 13, 6, '#e6e0d0', 0.28);
+    DT.ell(g, 11, -48, 13, 6, '#e6e0d0', -0.28);
+    g.beginPath(); g.arc(0, -42, 8, 0.35, Math.PI - 0.35);
+    g.lineWidth = 2.8; g.strokeStyle = '#9c5a3c'; g.lineCap = 'round'; g.stroke();
+    /* nose, cheeks, eyes glancing right toward the hero clock */
+    DT.ln(g, 3, -66, 0, -56, 3, '#d99a6a');
+    DT.ell(g, -22, -56, 7.4, 4.6, 'rgba(232,120,110,0.42)');
+    DT.ell(g, 24, -56, 7.4, 4.6, 'rgba(232,120,110,0.42)');
+    DT.ell(g, -15, -72, 8.6, 6.4, '#fffaf0');
+    DT.ell(g, 17, -72, 8.6, 6.4, '#fffaf0');
+    DT.circ(g, -11, -72, 3.4, '#33241a'); DT.circ(g, 21, -72, 3.4, '#33241a');
+    DT.circ(g, -9.8, -73.4, 1.2, '#ffffff'); DT.circ(g, 22.2, -73.4, 1.2, '#ffffff');
+    DT.ln(g, -24, -84, -7, -86, 4.6, '#b8b0a0');       /* brows */
+    DT.ln(g, 9, -86, 26, -84, 4.6, '#b8b0a0');
+    /* spectacles */
+    g.lineWidth = 3; g.strokeStyle = '#8c6428';
+    g.beginPath(); g.arc(-15, -72, 13.4, 0, 6.2832); g.stroke();
+    g.beginPath(); g.arc(17, -72, 13.4, 0, 6.2832); g.stroke();
+    DT.ln(g, -2, -74, 4, -74, 3, '#8c6428');
+    DT.ln(g, -28, -74, -36, -70, 2.6, '#8c6428');
+    DT.ln(g, 30, -74, 36, -70, 2.6, '#8c6428');
+    /* brass loupe flipped up on its headband — her signature tool */
+    g.beginPath(); g.arc(0, -78, 38.5, Math.PI * 1.14, Math.PI * 1.86);
+    g.lineWidth = 6; g.strokeStyle = '#5a3a20'; g.stroke();
+    g.save(); g.translate(27, -106); g.rotate(0.35);
+    DT.circ(g, 0, 0, 16, 'rgba(190,230,240,0.55)');
+    g.beginPath(); g.arc(0, 0, 16, 0, 6.2832);
+    g.lineWidth = 5; g.strokeStyle = '#c9973f'; g.stroke();
+    DT.ell(g, -5, -6, 6, 3.4, 'rgba(255,255,255,0.75)', -0.6);
+    DT.ln(g, -4, 15, -10, 26, 5, '#8c6428');           /* hinge arm */
+    g.restore();
+    /* right arm reaching out to set the hero clock, gear in hand */
+    DT.ln(g, 46, 36, 96, 8, 27, '#24565c');
+    DT.ln(g, 46, 36, 96, 8, 27, 'rgba(0,0,0,0)');
+    DT.ell(g, 92, 10, 13, 11, '#f2e3c8');              /* cuff */
+    DT.ln(g, 96, 8, 140, -14, 17, '#f0c297');          /* forearm */
+    DT.circ(g, 148, -16, 12.6, '#f0c297');             /* hand */
+    DT.ln(g, 152, -24, 162, -28, 5.4, '#f0c297');      /* fingers */
+    DT.ln(g, 154, -14, 165, -15, 5.4, '#e8b184');
+    g.save(); g.translate(168, -22); g.rotate(t * 0.4);
+    for (var tg = 0; tg < 8; tg++) {
+      g.save(); g.rotate(tg * Math.PI / 4);
+      DT.rr(g, -3.4, -19, 6.8, 9, 2, '#d9a84e'); g.restore();
+    }
+    DT.circ(g, 0, 0, 13.4, '#d9a84e'); DT.circ(g, 0, 0, 6, '#8c6428');
+    DT.circ(g, 0, 0, 2.8, '#fdf0d2');
+    g.restore();
+    break; }
+  case 'globe': {
+    /* Shelf globe on a turned stand; alt = continents shifted. */
+    DT.shadow(g, 0, 34, 24);
+    DT.rr(g, -20, 28, 40, 7, 3, '#5a3a20');
+    DT.ln(g, 0, 28, 0, 16, 6, '#8c6428');
+    g.save(); g.rotate(0.41);
+    DT.circ(g, 0, -8, 27, '#2e7d8c');
+    DT.ell(g, -10, -18, 11, 7, '#57a85e', -0.4);
+    DT.ell(g, 9, -4, 9, 12, '#67b45e', 0.3);
+    DT.ell(g, -6, 6, 8, 6, '#e8c84a', 0.2);
+    if (o.alt) DT.ell(g, 16, -20, 6, 4.4, '#57a85e', 0.4);
+    else DT.ell(g, -19, -2, 6, 4.4, '#e8c84a', -0.3);
+    g.beginPath(); g.arc(0, -8, 27, 0, 6.2832);
+    g.lineWidth = 2.6; g.strokeStyle = '#c9973f'; g.stroke();
+    g.beginPath(); g.ellipse(0, -8, 12, 27, 0, 0, 6.2832);
+    g.lineWidth = 1.6; g.strokeStyle = 'rgba(201,151,63,0.7)'; g.stroke();
+    DT.ell(g, -12, -22, 8, 4.6, 'rgba(255,255,255,0.4)', -0.6);
+    g.restore();
+    break; }
   case 'deskLamp': {
     /* Anglepoise-style bench lamp throwing a warm cone of light.
        alt = switched off: no cone, dull bulb. */
@@ -408,9 +543,16 @@ DT.drawObject = function (g, o, t) {
     DT.ell(g, 9, -19, 10, 5, '#4d8c3f', -0.5);
     var rows = o.alt ? [3, 4, 3, 1] : [3, 4, 3, 2, 1]; /* alt: shorter bunch */
     for (var ri = 0; ri < rows.length; ri++)
-      for (var rj = 0; rj < rows[ri]; rj++)
-        DT.circ(g, (rj - (rows[ri] - 1) / 2) * 10.4, -9 + ri * 9.4, 5.6,
-          (ri + rj) % 3 === 0 ? DT.shade(c, 1.25) : c);
+      for (var rj = 0; rj < rows[ri]; rj++) {
+        /* berries vary in size and shade bunch to bunch (seeded by v) */
+        var br = 4.9 + ((v * 3 + ri * 2 + rj) % 3) * 0.85;
+        var bx = (rj - (rows[ri] - 1) / 2) * 10.6 + ((v + ri) % 2 ? 1.2 : -1.2);
+        DT.circ(g, bx, -9 + ri * 9.6, br,
+          (ri + rj + v) % 3 === 0 ? DT.shade(c, 1.28) :
+          (ri + rj) % 4 === 0 ? DT.shade(c, 0.78) : c);
+        DT.circ(g, bx - br * 0.34, -11 + ri * 9.6, br * 0.26,
+          'rgba(255,255,255,0.4)');
+      }
     DT.circ(g, -6, -12, 1.8, 'rgba(255,255,255,0.55)');
     break; }
   case 'leaf': {
@@ -558,9 +700,13 @@ DT.drawObject = function (g, o, t) {
        thick S-neck, long head with muzzle, legs with knees and feet. */
     DT.shadow(g, 2, 38, 46);
     var leg = function (x, bend, col) {
-      DT.ln(g, x, 12, x + bend, 25, 7.4, col);
-      DT.ln(g, x + bend, 25, x + bend * 0.4, 37, 6, col);
-      DT.ell(g, x + bend * 0.4 + 2.4, 38, 5.4, 2.8, DT.shade(col, 0.8));
+      /* two-segment leg with a knobbly knee joint and a flat foot */
+      DT.ln(g, x, 10, x + bend, 24, 8.2, col);
+      DT.circ(g, x + bend, 24, 4.6, DT.shade(col, 0.92));
+      DT.ln(g, x + bend, 24, x + bend * 0.35, 36, 6.2, col);
+      DT.ell(g, x + bend * 0.35 + 2.8, 37.6, 6.2, 2.9, DT.shade(col, 0.76));
+      DT.ln(g, x + bend * 0.35 + 5.4, 36.4, x + bend * 0.35 + 5.4, 38.8,
+        1.6, DT.shade(col, 0.6));
     };
     leg(-25, -3, DT.shade(c, 0.84)); leg(21, 3, DT.shade(c, 0.84));
     DT.ln(g, -35, -6, -42, 14, 4.6, DT.shade(c, 0.78));   /* tail */
@@ -633,8 +779,9 @@ DT.drawObject = function (g, o, t) {
   case 'star': {
     g.translate(0, bob * 0.4); g.rotate(v * 0.4);
     g.beginPath();
+    var starR = 11 + (v % 4) * 2.6; /* stars vary, never one icon size */
     for (var si = 0; si < 10; si++) {
-      var sa = -Math.PI / 2 + si * Math.PI / 5, sr = si % 2 ? 6.4 : 15;
+      var sa = -Math.PI / 2 + si * Math.PI / 5, sr = si % 2 ? starR * 0.43 : starR;
       var sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
       if (si === 0) g.moveTo(sx, sy); else g.lineTo(sx, sy);
     }
