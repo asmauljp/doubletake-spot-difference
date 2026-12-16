@@ -1,0 +1,37 @@
+# DOUBLETAKE — Spot the Difference
+
+![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)
+![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/asmauljp/doubletake-spot-difference/rank.svg)
+![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/asmauljp/doubletake-spot-difference/reward.svg)
+
+Six hand-built dioramas — a vineyard at dawn, a rainforest canopy, a
+clockmaker's atelier whose wall is covered in clocks, a desert oasis
+caravan, a snowy bookshop street and a vintage train station. Each scene
+appears twice, side by side, with 5–10 sneaky differences hidden among
+dozens of small objects: a clock's hands moved, a window went dark, a
+grape bunch changed colour, a cat vanished. The big counter between the
+panels always shows how many are still hiding.
+
+## How to play
+
+- Click a difference on either panel (or move the crosshair with the
+  arrow keys / WASD, Tab to switch panels, Enter to guess).
+- Correct finds ring both panels, burst into sparks and build your
+  streak bonus. Wrong clicks cost 5 seconds and a heart — three hearts
+  and the level is lost.
+- Stuck? Press H or the Hint button (3 per level, −50 points) for a
+  pulsing ring. P pauses, M mutes.
+- Finish a level for 1–3 stars and a time bonus; clear all six scenes
+  to complete the campaign. Stars and best score are saved locally.
+
+## Run it
+
+Static files, no build step, no network: serve `game/` with any static
+server (for example `node serve.ts`, then open http://localhost:8080)
+or open `game/index.html` in desktop Chrome.
+
+Source layout: `game/src/config.js` (layout + levels), `random.js`
+(seeded RNG), `objects.js` (one painter per object kind), `scenes.js`
+(six dioramas), `world.js` (rules + mutations), `input.js`, `render.js`,
+`panel.js` (HUD + screens), `sound.js` (WebAudio), `shots.js`
+(deterministic screenshot autopilot), `main.js` (boot + loop).
