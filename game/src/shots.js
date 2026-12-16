@@ -16,9 +16,10 @@ DT.runShot = function (name, seed) {
     w.timeLeft = 112; w.feedback = 'Found it! +140'; w.feedbackUntil = w.t + 9;
   } else if (name === 'vineyard') {
     DT.startLevel(0, seed, false);
-    w.score = 250; w.timeLeft = 150;
-    w.cursor = { panel: 0, x: 356, y: 238, visible: true };
-    w.feedback = 'Find 5 differences!'; w.feedbackUntil = w.t + 9;
+    findNext(0); findNext(1);
+    w.score = 360; w.streak = 2; w.bestStreak = 2; w.timeLeft = 128;
+    w.cursor = { panel: 0, x: 318, y: 356, visible: true };
+    w.feedback = 'Found it! +120'; w.feedbackUntil = w.t + 9;
   } else if (name === 'oasis') {
     DT.startLevel(3, seed, false);
     for (var i = 0; i < 6; i++) findNext(i % 2);

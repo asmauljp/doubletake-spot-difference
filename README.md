@@ -4,13 +4,16 @@
 [![make.fun · rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/asmauljp/doubletake-spot-difference/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![make.fun · reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/asmauljp/doubletake-spot-difference/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-Six hand-built dioramas — a vineyard at dawn, a rainforest canopy, a
-clockmaker's atelier whose wall is covered in clocks, a desert oasis
-caravan, a snowy bookshop street and a vintage train station. Each scene
-appears twice, side by side, with 5–10 sneaky differences hidden among
-dozens of small objects: a clock's hands moved, a window went dark, a
-grape bunch changed colour, a cat vanished. The big counter between the
-panels always shows how many are still hiding.
+Six hand-built dioramas, each built around one hero subject — a vineyard
+at dawn under a low sun, a rainforest canopy with a giant toucan, a
+clockmaker's atelier ruled by one enormous regulator clock (and a cat
+asleep on the workbench), a desert oasis caravan under a crescent moon,
+a snowy bookshop street and a vintage train station. Each scene appears
+twice, side by side, with 5–10 sneaky differences hidden among dozens of
+small objects: a clock's hands nudged, a candle snuffed out, a gear
+missing a tooth, a book gone from the pile, a frame shifted to a
+neighbouring colour. The big counter between the panels always shows
+how many are still hiding.
 
 ## How to play
 

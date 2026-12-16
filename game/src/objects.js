@@ -43,47 +43,245 @@ DT.drawObject = function (g, o, t) {
   var bob = Math.sin(t * 2 + (o.x + o.y) * 0.05) * 1.6; /* shared ambient motion */
   switch (o.kind) {
   case 'clock': case 'clockSq': {
-    DT.shadow(g, 2, 30, 26);
-    if (o.kind === 'clock') { DT.circ(g, 0, 0, 27, DT.shade(c, 0.62)); DT.circ(g, 0, 0, 23, c); }
-    else { DT.rr(g, -25, -27, 50, 54, 7, DT.shade(c, 0.62)); DT.rr(g, -21, -23, 42, 46, 5, c); }
-    DT.circ(g, 0, 0, 18.5, '#fdf3d8');
-    for (var i = 0; i < 12; i++) {
-      var a = i * Math.PI / 6;
-      DT.circ(g, Math.sin(a) * 15, -Math.cos(a) * 15, i % 3 === 0 ? 1.9 : 1.1, '#5a3d22');
+    /* contact shadow on the wall, offset down-right from the case */
+    DT.ell(g, 4, 7, 27, 27, 'rgba(18,8,3,0.34)');
+    if (o.kind === 'clock') {
+      DT.circ(g, 0, 0, 27, DT.shade(c, 0.5)); DT.circ(g, 0, 0, 24.4, c);
+      g.beginPath(); g.arc(0, 0, 21.4, 0, 6.2832);
+      g.lineWidth = 2.2; g.strokeStyle = '#d9a84e'; g.stroke();
+      DT.ell(g, -11, -14, 9, 5, 'rgba(255,235,190,0.30)', -0.7);
+    } else {
+      DT.rr(g, -25, -27, 50, 54, 8, DT.shade(c, 0.5)); DT.rr(g, -22, -24, 44, 48, 6, c);
+      g.beginPath(); g.roundRect(-19.4, -21.4, 38.8, 42.8, 5);
+      g.lineWidth = 2; g.strokeStyle = '#d9a84e'; g.stroke();
+      DT.rr(g, -22, -24, 44, 7, 4, 'rgba(255,235,190,0.20)');
     }
-    var hh = ((v * 1.7 + (o.alt ? 2.6 : 0)) % 12) * Math.PI / 6;
-    var mh = ((v * 4.3 + (o.alt ? 5.1 : 0)) % 12) * Math.PI / 6;
-    DT.ln(g, 0, 0, Math.sin(hh) * 10, -Math.cos(hh) * 10, 3.4, '#33241a');
-    DT.ln(g, 0, 0, Math.sin(mh) * 15, -Math.cos(mh) * 15, 2.2, '#33241a');
-    DT.circ(g, 0, 0, 2.6, c2);
-    if (o.kind === 'clock') DT.circ(g, 0, -29, 4, c2); /* hanging loop */
+    var faceG = g.createRadialGradient(-6, -8, 3, 0, 0, 20);
+    faceG.addColorStop(0, '#fffaf0'); faceG.addColorStop(1, '#f0dcb4');
+    DT.circ(g, 0, 0, 18.5, faceG);
+    for (var i = 0; i < 12; i++) {
+      var a = i * Math.PI / 6, big = i % 3 === 0;
+      DT.ln(g, Math.sin(a) * (big ? 13.4 : 14.8), -Math.cos(a) * (big ? 13.4 : 14.8),
+        Math.sin(a) * 16.6, -Math.cos(a) * 16.6, big ? 2.2 : 1.2, '#5a3d22');
+    }
+    /* alt = hands moved a little: fair, never a jump across the dial */
+    var hh = ((v * 1.7 + (o.alt ? 0.45 : 0)) % 12) * Math.PI / 6;
+    var mh = ((v * 4.3 + (o.alt ? 0.85 : 0)) % 12) * Math.PI / 6;
+    DT.ln(g, -Math.sin(hh) * 3.4, Math.cos(hh) * 3.4, Math.sin(hh) * 10.4, -Math.cos(hh) * 10.4, 3.6, '#33241a');
+    DT.ln(g, -Math.sin(mh) * 4, Math.cos(mh) * 4, Math.sin(mh) * 15.2, -Math.cos(mh) * 15.2, 2.3, '#33241a');
+    DT.circ(g, Math.sin(hh) * 7.6, -Math.cos(hh) * 7.6, 2.1, '#33241a');
+    DT.circ(g, 0, 0, 2.8, '#c9973f'); DT.circ(g, 0, 0, 1.3, '#5a3d22');
+    if (o.kind === 'clock') {
+      g.beginPath(); g.arc(0, -29.5, 4.2, 0, 6.2832);
+      g.lineWidth = 2.4; g.strokeStyle = '#c9973f'; g.stroke();
+    }
+    break; }
+  case 'heroClock': {
+    /* THE cover hero: a giant dark-wood regulator clock, gold rings,
+       ornate hands and a swinging pendulum in a glazed lower case.
+       Painted at roughly 150px across at s=1 — two and a half times
+       an ordinary wall clock, so the eye lands here first. */
+    var halo = g.createRadialGradient(0, 0, 30, 0, 0, 118);
+    halo.addColorStop(0, 'rgba(255,196,96,0.42)');
+    halo.addColorStop(0.62, 'rgba(255,170,80,0.16)');
+    halo.addColorStop(1, 'rgba(255,170,80,0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(0, 6, 118, 0, 6.2832); g.fill();
+    DT.ell(g, 7, 12, 74, 78, 'rgba(16,7,2,0.42)'); /* wall contact shadow */
+    /* pendulum case below the dial */
+    DT.rr(g, -27, 44, 54, 74, 12, '#2e1a0e');
+    DT.rr(g, -22, 49, 44, 64, 9, '#4a2c16');
+    DT.rr(g, -17, 54, 34, 54, 7, '#6e4a26');
+    var swing = Math.sin(t * 2.2) * 0.30;
+    g.save(); g.translate(0, 52); g.rotate(swing);
+    DT.ln(g, 0, 0, 0, 42, 3.4, '#d9a84e');
+    DT.circ(g, 0, 48, 11.5, '#c9973f'); DT.circ(g, 0, 48, 8, '#e8bc62');
+    DT.circ(g, -3, 44, 2.6, 'rgba(255,246,220,0.8)');
+    g.restore();
+    g.beginPath(); g.roundRect(-17, 54, 34, 54, 7);
+    g.lineWidth = 2.4; g.strokeStyle = '#d9a84e'; g.stroke();
+    DT.rr(g, -15, 56, 9, 50, 4, 'rgba(255,240,205,0.16)'); /* glass sheen */
+    /* carved crest + finials */
+    DT.tri(g, -34, -58, 0, -86, 34, -58, '#2e1a0e');
+    DT.tri(g, -26, -60, 0, -79, 26, -60, '#4a2c16');
+    DT.circ(g, 0, -88, 6.4, '#c9973f'); DT.circ(g, -38, -56, 5, '#c9973f');
+    DT.circ(g, 38, -56, 5, '#c9973f');
+    /* layered wooden case, gold rings, cream dial */
+    DT.circ(g, 0, 0, 72, '#241307');
+    DT.circ(g, 0, 0, 68, '#3a2110');
+    DT.circ(g, 0, 0, 63, '#5a3620');
+    g.beginPath(); g.arc(0, 0, 59.5, 0, 6.2832);
+    g.lineWidth = 4.6; g.strokeStyle = '#d9a84e'; g.stroke();
+    g.beginPath(); g.arc(0, 0, 54.5, 0, 6.2832);
+    g.lineWidth = 2; g.strokeStyle = '#8c6428'; g.stroke();
+    for (var hi2 = 0; hi2 < 24; hi2++) { /* carved bead ring */
+      var ba = hi2 * Math.PI / 12;
+      DT.circ(g, Math.sin(ba) * 65.4, -Math.cos(ba) * 65.4, 2.1,
+        hi2 % 2 ? '#7a4e2c' : '#c9973f');
+    }
+    var hg = g.createRadialGradient(-16, -20, 8, 0, 0, 56);
+    hg.addColorStop(0, '#fffdf4'); hg.addColorStop(0.72, '#fdf0d2');
+    hg.addColorStop(1, '#ecd3a0');
+    DT.circ(g, 0, 0, 53, hg);
+    g.beginPath(); g.arc(0, 0, 47, 0, 6.2832);
+    g.lineWidth = 1.6; g.strokeStyle = 'rgba(122,84,40,0.55)'; g.stroke();
+    for (var ti = 0; ti < 60; ti++) { /* minute track */
+      var ta = ti * Math.PI / 30, hour = ti % 5 === 0;
+      DT.ln(g, Math.sin(ta) * (hour ? 40.5 : 44), -Math.cos(ta) * (hour ? 40.5 : 44),
+        Math.sin(ta) * 46.4, -Math.cos(ta) * 46.4, hour ? 3 : 1.1, '#4a3018');
+    }
+    for (var ni2 = 0; ni2 < 12; ni2++) { /* roman-style numeral blocks */
+      var na = ni2 * Math.PI / 6;
+      g.save(); g.translate(Math.sin(na) * 34.5, -Math.cos(na) * 34.5); g.rotate(na);
+      DT.rr(g, -1.7, -5.4, 3.4, 10.8, 1.4, '#33241a');
+      if (ni2 % 3 === 0) { DT.rr(g, -5.6, -5.4, 3, 10.8, 1.4, '#33241a'); DT.rr(g, 2.6, -5.4, 3, 10.8, 1.4, '#33241a'); }
+      g.restore();
+    }
+    /* small seconds sub-dial */
+    DT.circ(g, 0, 22, 10.5, '#f7e8c8');
+    g.beginPath(); g.arc(0, 22, 10.5, 0, 6.2832);
+    g.lineWidth = 1.8; g.strokeStyle = '#8c6428'; g.stroke();
+    var sa2 = (t * 0.9 + v) % 6.2832;
+    DT.ln(g, 0, 22, Math.sin(sa2) * 8, 22 - Math.cos(sa2) * 8, 1.8, '#8c3b2e');
+    /* ornate hands; alt nudges both a little (the cover's fairest diff) */
+    var hh2 = ((v * 1.7 + (o.alt ? 0.4 : 0)) % 12) * Math.PI / 6;
+    var mh2 = ((v * 4.3 + (o.alt ? 0.8 : 0)) % 12) * Math.PI / 6;
+    DT.ln(g, -Math.sin(hh2) * 9, Math.cos(hh2) * 9, Math.sin(hh2) * 27, -Math.cos(hh2) * 27, 6.4, '#241610');
+    DT.circ(g, Math.sin(hh2) * 19, -Math.cos(hh2) * 19, 4.6, '#241610');
+    DT.circ(g, Math.sin(hh2) * 19, -Math.cos(hh2) * 19, 2, '#d9a84e');
+    DT.ln(g, -Math.sin(mh2) * 11, Math.cos(mh2) * 11, Math.sin(mh2) * 41, -Math.cos(mh2) * 41, 4.2, '#241610');
+    DT.tri(g, Math.sin(mh2) * 41, -Math.cos(mh2) * 41,
+      Math.sin(mh2 + 0.16) * 31, -Math.cos(mh2 + 0.16) * 31,
+      Math.sin(mh2 - 0.16) * 31, -Math.cos(mh2 - 0.16) * 31, '#241610');
+    DT.circ(g, 0, 0, 6, '#c9973f'); DT.circ(g, 0, 0, 3, '#5a3d22');
+    DT.ell(g, -24, -34, 20, 9, 'rgba(255,255,255,0.20)', -0.65); /* glass */
+    break; }
+  case 'sleepCat': {
+    /* A big cat asleep curled on the workbench: second living subject.
+       alt = one eye half open and the tail tip a different shade. */
+    DT.shadow(g, 2, 26, 54);
+    var breathe = Math.sin(t * 1.5 + v) * 1.3;
+    /* curled body: haunch left, back rising, pale belly low */
+    DT.ell(g, -14, 8 - breathe * 0.4, 42, 25 + breathe, c);
+    DT.ell(g, -26, 2 - breathe * 0.4, 27, 20 + breathe, DT.shade(c, 1.07));
+    DT.ell(g, -12, 19, 34, 12, DT.shade(c, 1.17));
+    for (var si2 = 0; si2 < 4; si2++) { /* bold back stripes */
+      g.beginPath();
+      g.arc(-40 + si2 * 15, 6, 16 - si2 * 1.4, 3.7, 5.5);
+      g.lineWidth = 5; g.strokeStyle = DT.shade(c, 0.68); g.stroke();
+    }
+    /* tail wrapped around the front, striped, pale tip */
+    g.beginPath(); g.arc(-30, 16, 24, 2.7, 6.2);
+    g.lineWidth = 10; g.strokeStyle = DT.shade(c, 0.84); g.stroke();
+    g.beginPath(); g.arc(-30, 16, 24, 4.4, 4.9);
+    g.lineWidth = 10; g.strokeStyle = DT.shade(c, 0.62); g.stroke();
+    DT.circ(g, -7, 34, 5.6, o.alt ? '#f7ead2' : DT.shade(c, 0.66));
+    /* head resting on paws, clearly its own round shape */
+    DT.ell(g, 30, 24, 21, 7, DT.shade(c, 1.14));          /* front paws */
+    DT.ln(g, 22, 20, 22, 27, 2, DT.shade(c, 0.68));
+    DT.ln(g, 31, 20, 31, 28, 2, DT.shade(c, 0.68));
+    DT.tri(g, 14, -4, 17, -22, 29, -8, c);                /* ears, tall */
+    DT.tri(g, 38, -8, 48, -21, 51, -2, c);
+    DT.tri(g, 18.4, -7, 19.6, -17, 25.6, -8.6, '#e8a0a8');
+    DT.tri(g, 41.6, -8.4, 46.8, -16.6, 48, -4.6, '#e8a0a8');
+    DT.circ(g, 33, 6, 21, DT.shade(c, 1.06));             /* head */
+    DT.ell(g, 33, 14, 13, 8.4, DT.shade(c, 1.2));         /* muzzle */
+    DT.ln(g, 24, -8, 26, -1, 3, DT.shade(c, 0.68));       /* forehead stripes */
+    DT.ln(g, 33, -11, 33, -3, 3, DT.shade(c, 0.68));
+    DT.ln(g, 42, -8, 40, -1, 3, DT.shade(c, 0.68));
+    if (o.alt) { DT.circ(g, 25, 6, 2.8, '#2c1d12'); DT.ln(g, 37, 6, 44, 6, 2.2, '#2c1d12'); }
+    else {
+      g.beginPath(); g.arc(25, 4, 5, 0.3, Math.PI - 0.3);
+      g.lineWidth = 2.6; g.strokeStyle = '#2c1d12'; g.stroke();
+      g.beginPath(); g.arc(41, 4, 5, 0.3, Math.PI - 0.3);
+      g.lineWidth = 2.6; g.strokeStyle = '#2c1d12'; g.stroke();
+    }
+    DT.tri(g, 30, 12, 36, 12, 33, 15.6, '#d94f6e');        /* nose */
+    g.beginPath(); g.arc(29.6, 15.4, 3.6, 0.2, 2.4);
+    g.lineWidth = 1.9; g.strokeStyle = '#8c4a34'; g.stroke();
+    g.beginPath(); g.arc(36.4, 15.4, 3.6, 0.7, 2.9);
+    g.lineWidth = 1.9; g.strokeStyle = '#8c4a34'; g.stroke();
+    DT.ln(g, 18, 12, 6, 9, 1.6, 'rgba(247,234,210,0.85)');  /* whiskers */
+    DT.ln(g, 18, 16, 7, 17, 1.6, 'rgba(247,234,210,0.85)');
+    DT.ln(g, 48, 12, 59, 9, 1.6, 'rgba(247,234,210,0.85)');
+    DT.ln(g, 48, 16, 58, 17, 1.6, 'rgba(247,234,210,0.85)');
+    DT.ell(g, 17, 13, 4.6, 3, 'rgba(232,120,130,0.4)');   /* cheeks */
+    DT.ell(g, 49, 13, 4.6, 3, 'rgba(232,120,130,0.4)');
+    break; }
+  case 'deskLamp': {
+    /* Anglepoise-style bench lamp throwing a warm cone of light.
+       alt = switched off: no cone, dull bulb. */
+    if (!o.alt) {
+      var cone = g.createLinearGradient(6, -34, -64, 34);
+      cone.addColorStop(0, 'rgba(255,210,120,0.55)');
+      cone.addColorStop(1, 'rgba(255,210,120,0.04)');
+      g.fillStyle = cone;
+      g.beginPath(); g.moveTo(2, -30); g.lineTo(-84, 42); g.lineTo(18, 46);
+      g.closePath(); g.fill();
+      DT.ell(g, -34, 44, 56, 11, 'rgba(255,220,150,0.36)');
+    }
+    DT.shadow(g, 4, 42, 26);
+    DT.ell(g, 10, 40, 24, 7, DT.shade(c, 0.6));
+    DT.rr(g, -12, 30, 44, 10, 5, c);
+    DT.ln(g, 12, 32, 26, -6, 6.4, DT.shade(c, 0.78));
+    DT.ln(g, 26, -6, 6, -30, 6.4, DT.shade(c, 0.88));
+    DT.circ(g, 26, -6, 6, '#c9973f'); DT.circ(g, 12, 32, 5.4, '#c9973f');
+    g.save(); g.translate(0, -34); g.rotate(0.62);
+    DT.tri(g, -21, 12, 21, 12, 8, -16, c);
+    DT.rr(g, -21, 10, 42, 6, 3, DT.shade(c, 0.66));
+    DT.circ(g, 0, 16, 8, o.alt ? '#8a7a5c' : '#ffd977');
+    if (!o.alt) DT.circ(g, -2.4, 13, 2.8, '#fff6d8');
+    g.restore();
+    break; }
+  case 'cloud': {
+    DT.ell(g, 0, 8, 44, 15, 'rgba(120,70,60,0.20)');
+    DT.ell(g, -26, 2, 26, 15, c); DT.ell(g, 2, -7, 32, 20, c);
+    DT.ell(g, 30, 2, 24, 14, c); DT.ell(g, -4, 7, 38, 13, c);
+    DT.ell(g, -8, -13, 20, 10, 'rgba(255,250,238,0.75)');
+    if (!o.alt) DT.ell(g, 42, -6, 15, 10, c);
+    break; }
+  case 'smoke': {
+    for (var sm = 0; sm < (o.alt ? 3 : 4); sm++) {
+      var sy = -sm * 17 - Math.sin(t * 1.3 + v + sm) * 2;
+      DT.circ(g, Math.sin(sm * 1.4 + v) * 7 + sm * 4, sy, 8 + sm * 3.4,
+        'rgba(250,244,234,' + (0.82 - sm * 0.16) + ')');
+    }
     break; }
   case 'gear': {
+    DT.ell(g, 3, 5, 27, 27, 'rgba(18,8,3,0.30)');
     g.rotate(t * 0.25 * (v % 2 ? -1 : 1) + v);
-    for (var gi = 0; gi < 8; gi++) {
-      g.save(); g.rotate(gi * Math.PI / 4);
-      DT.rr(g, -4.5, -30, 9, 13, 2, c); g.restore();
+    var teeth = o.alt ? 7 : 8; /* alt = one tooth fewer: count them */
+    for (var gi = 0; gi < teeth; gi++) {
+      g.save(); g.rotate(gi * 6.2832 / teeth);
+      DT.rr(g, -4.5, -30, 9, 13, 2, c);
+      DT.rr(g, -4.5, -30, 4, 13, 2, 'rgba(255,240,205,0.30)');
+      g.restore();
     }
-    DT.circ(g, 0, 0, 22, c); DT.circ(g, 0, 0, 15, DT.shade(c, 0.78));
-    DT.circ(g, 0, 0, 7, '#2c1d12'); DT.circ(g, 0, 0, 3.4, c2);
+    DT.circ(g, 0, 0, 22, c); DT.circ(g, 0, 0, 16.4, DT.shade(c, 0.8));
+    g.beginPath(); g.arc(0, 0, 19.4, 0, 6.2832);
+    g.lineWidth = 2; g.strokeStyle = 'rgba(255,240,205,0.4)'; g.stroke();
+    DT.circ(g, 0, 0, 7, '#2c1d12'); DT.circ(g, 0, 0, 3.6, c2);
     for (var gj = 0; gj < 4; gj++) {
       var ga = gj * Math.PI / 2 + 0.4;
-      DT.circ(g, Math.cos(ga) * 11, Math.sin(ga) * 11, 3, '#2c1d12');
+      DT.circ(g, Math.cos(ga) * 11.6, Math.sin(ga) * 11.6, 3.1, '#2c1d12');
     }
     break; }
-  case 'lamp': { /* hanging workshop lamp with warm glow */
+  case 'lamp': { /* hanging workshop lamp with warm glow; alt = off */
     DT.ln(g, 0, -46, 0, -14, 2.4, '#2c1d12');
-    var glow = g.createRadialGradient(0, 6, 2, 0, 6, 52);
-    glow.addColorStop(0, 'rgba(255,196,86,0.55)'); glow.addColorStop(1, 'rgba(255,196,86,0)');
-    g.fillStyle = glow; g.beginPath(); g.arc(0, 6, 52, 0, 6.2832); g.fill();
+    if (!o.alt) {
+      var glow = g.createRadialGradient(0, 6, 2, 0, 6, 52);
+      glow.addColorStop(0, 'rgba(255,196,86,0.55)'); glow.addColorStop(1, 'rgba(255,196,86,0)');
+      g.fillStyle = glow; g.beginPath(); g.arc(0, 6, 52, 0, 6.2832); g.fill();
+    }
     DT.tri(g, -20, 2, 20, 2, 7, -16, c); DT.rr(g, -20, 0, 40, 5, 2, DT.shade(c, 0.7));
     DT.circ(g, 0, 9, 7.5, o.alt ? '#8a7a5c' : '#ffd977');
     DT.circ(g, -2, 6, 2.4, '#fff6d8');
     break; }
   case 'lantern': {
-    var lg = g.createRadialGradient(0, 0, 2, 0, 0, 40);
-    lg.addColorStop(0, 'rgba(255,190,80,0.5)'); lg.addColorStop(1, 'rgba(255,190,80,0)');
-    g.fillStyle = lg; g.beginPath(); g.arc(0, 0, 40, 0, 6.2832); g.fill();
+    if (!o.alt) {
+      var lg = g.createRadialGradient(0, 0, 2, 0, 0, 40);
+      lg.addColorStop(0, 'rgba(255,190,80,0.5)'); lg.addColorStop(1, 'rgba(255,190,80,0)');
+      g.fillStyle = lg; g.beginPath(); g.arc(0, 0, 40, 0, 6.2832); g.fill();
+    }
     DT.rr(g, -11, -17, 22, 34, 6, DT.shade(c, 0.6));
     DT.rr(g, -8, -13, 16, 26, 4, o.alt ? '#7d6c50' : '#ffcf6e');
     DT.ln(g, 0, -13, 0, 13, 2, DT.shade(c, 0.6));
@@ -118,15 +316,27 @@ DT.drawObject = function (g, o, t) {
     DT.ell(g, -5, -4, 3.4, 8, 'rgba(255,255,255,0.35)', 0.3);
     break; }
   case 'candle': {
-    var cg = g.createRadialGradient(0, -18, 1, 0, -18, 30);
-    cg.addColorStop(0, 'rgba(255,180,70,0.55)'); cg.addColorStop(1, 'rgba(255,180,70,0)');
-    g.fillStyle = cg; g.beginPath(); g.arc(0, -18, 30, 0, 6.2832); g.fill();
+    /* alt = snuffed out: no glow, no flame, just a curl of smoke */
+    if (!o.alt) {
+      var cg = g.createRadialGradient(0, -18, 1, 0, -18, 30);
+      cg.addColorStop(0, 'rgba(255,180,70,0.55)'); cg.addColorStop(1, 'rgba(255,180,70,0)');
+      g.fillStyle = cg; g.beginPath(); g.arc(0, -18, 30, 0, 6.2832); g.fill();
+    }
+    DT.shadow(g, 0, 22, 12);
     DT.rr(g, -6, -8, 12, 28, 3, c);
+    DT.rr(g, -6, -2, 3.4, 20, 1.6, 'rgba(255,255,255,0.35)');
     DT.ell(g, 0, -8, 6, 2.6, DT.shade(c, 1.12));
-    var fl = 1 + Math.sin(t * 9 + v * 3) * 0.14;
-    DT.ell(g, 0, -16 * fl, 3.6, 7.5 * fl, o.alt ? '#9a8a70' : '#ffb52e');
-    DT.ell(g, 0, -13 * fl, 1.8, 4 * fl, '#fff3c4');
-    DT.ell(g, 0, 21, 11, 3.4, DT.shade(c, 0.7));
+    DT.ln(g, 0, -8, 0, -12, 1.8, '#33241a');
+    if (o.alt) {
+      g.beginPath(); g.moveTo(0, -13);
+      g.quadraticCurveTo(5, -19, 1, -25); g.quadraticCurveTo(-2, -30, 3, -34);
+      g.lineWidth = 1.8; g.strokeStyle = 'rgba(220,210,195,0.75)'; g.stroke();
+    } else {
+      var fl = 1 + Math.sin(t * 9 + v * 3) * 0.14;
+      DT.ell(g, 0, -16 * fl, 3.6, 7.5 * fl, '#ffb52e');
+      DT.ell(g, 0, -13 * fl, 1.8, 4 * fl, '#fff3c4');
+    }
+    DT.ell(g, 0, 21, 11, 3.4, '#8c6428');
     break; }
   case 'bottle': {
     DT.shadow(g, 0, 24, 11);
@@ -153,10 +363,10 @@ DT.drawObject = function (g, o, t) {
     DT.circ(g, 1.5, 2, 5.4, c2); DT.circ(g, 1.5, 2, 2.6, c);
     DT.rr(g, -6, 11, 15, 3.4, 1.6, c2);
     break; }
-  case 'books': { /* leaning stack of three */
+  case 'books': { /* leaning stack; alt = one book fewer in the pile */
     DT.shadow(g, 0, 20, 24);
-    var cols = [c, c2, o.alt ? '#3f7d8c' : '#8c3f5a'];
-    for (var bi = 0; bi < 3; bi++) {
+    var cols = [c, c2, '#8c3f5a'];
+    for (var bi = 0; bi < (o.alt ? 2 : 3); bi++) {
       g.save(); g.translate(0, 13 - bi * 11); g.rotate((bi - 1) * 0.05);
       DT.rr(g, -22 + bi * 2, -6, 44 - bi * 4, 11, 2.6, cols[bi]);
       DT.rr(g, -19 + bi * 2, -3.4, 38 - bi * 4, 2.4, 1.2, 'rgba(247,234,210,0.85)');
@@ -196,7 +406,7 @@ DT.drawObject = function (g, o, t) {
   case 'grape': {
     DT.ln(g, 0, -24, 2, -14, 3, '#5a3d22');
     DT.ell(g, 9, -19, 10, 5, '#4d8c3f', -0.5);
-    var rows = [3, 4, 3, 2, 1];
+    var rows = o.alt ? [3, 4, 3, 1] : [3, 4, 3, 2, 1]; /* alt: shorter bunch */
     for (var ri = 0; ri < rows.length; ri++)
       for (var rj = 0; rj < rows[ri]; rj++)
         DT.circ(g, (rj - (rows[ri] - 1) / 2) * 10.4, -9 + ri * 9.4, 5.6,
@@ -212,12 +422,14 @@ DT.drawObject = function (g, o, t) {
     DT.ln(g, 0, -18, 0, 20, 2, DT.shade(c, 0.66));
     DT.ln(g, 0, -6, 8, -11, 1.4, DT.shade(c, 0.66));
     DT.ln(g, 0, 4, -8, -1, 1.4, DT.shade(c, 0.66));
+    if (o.alt) { DT.circ(g, -5, -8, 2.6, '#e8c84a'); DT.circ(g, 5, 6, 2.2, '#e8c84a'); }
     break; }
   case 'flower': {
     DT.ln(g, 0, 22, 0, -4, 3, '#3e7d3a');
     DT.ell(g, -7, 12, 8, 3.6, '#4d9c4a', -0.5);
-    for (var fi = 0; fi < 6; fi++) {
-      var fa = fi * Math.PI / 3 + v;
+    var petals = o.alt ? 5 : 6; /* alt: one petal missing */
+    for (var fi = 0; fi < petals; fi++) {
+      var fa = fi * 6.2832 / petals + v;
       DT.ell(g, Math.cos(fa) * 9, -11 + Math.sin(fa) * 9, 8, 5, c, fa);
     }
     DT.circ(g, 0, -11, 5.4, c2);
@@ -227,7 +439,8 @@ DT.drawObject = function (g, o, t) {
     DT.rr(g, -17, -24, 34, 49, 9, c);
     DT.ell(g, 0, -24, 17, 5.4, DT.shade(c, 1.18));
     DT.rr(g, -17.6, -13, 35.2, 5, 2, '#4a3421');
-    DT.rr(g, -17.6, 11, 35.2, 5, 2, '#4a3421');
+    if (!o.alt) DT.rr(g, -17.6, 11, 35.2, 5, 2, '#4a3421'); /* alt: hoop gone */
+    DT.ell(g, 0, -24, 12, 3.6, 'rgba(255,235,200,0.35)');
     DT.ln(g, -8, -21, -8, 22, 1.8, DT.shade(c, 0.78));
     DT.ln(g, 8, -21, 8, 22, 1.8, DT.shade(c, 0.78));
     break; }
@@ -245,7 +458,7 @@ DT.drawObject = function (g, o, t) {
     DT.circ(g, 12, -7, 7.6, c);
     DT.tri(g, 18, -8, 27, -5.4, 18, -3.4, '#e8873a');
     DT.circ(g, 14, -8.6, 1.8, '#241a12');
-    DT.ell(g, -2, 0, 10, 5.6, DT.shade(c, 0.74), -0.45);
+    DT.ell(g, -2, 0, 10, 5.6, o.alt ? c2 : DT.shade(c, 0.74), -0.45);
     DT.tri(g, -13, 4, -25, 10, -12, 11, DT.shade(c, 0.8));
     DT.ell(g, 4, 6, 8, 5.6, c2, -0.2);
     break; }
@@ -330,28 +543,68 @@ DT.drawObject = function (g, o, t) {
     DT.shadow(g, 0, 26, 40);
     DT.tri(g, -42, 26, 0, -30, 42, 26, c);
     DT.tri(g, 0, -30, 42, 26, 12, 26, DT.shade(c, 0.8));
-    DT.tri(g, -13, 26, 0, -6, 13, 26, '#3a2415');
+    DT.ln(g, -30, 8, 30, 8, 2.4, 'rgba(247,234,210,0.5)');
+    DT.ln(g, -20, -8, 20, -8, 2.2, 'rgba(247,234,210,0.4)');
+    /* doorway glows from a lamp inside; alt = lamp out, doorway dark */
+    DT.tri(g, -13, 26, 0, -6, 13, 26, o.alt ? '#3a2415' : '#ffb52e');
+    DT.tri(g, -8, 26, 0, 2, 8, 26, o.alt ? '#2c1a0e' : '#ffd977');
     DT.tri(g, -13, 26, 0, -6, -3, 26, c2);
     DT.ln(g, 0, -30, 0, -42, 2.6, '#5a3d22');
     DT.tri(g, 0, -42, 17, -37.4, 0, -32.6, o.alt ? '#19d3c5' : '#e84f5e');
     DT.rr(g, -34, 12, 68, 4.6, 2, c2);
     break; }
   case 'camel': {
-    DT.shadow(g, 0, 34, 40);
-    DT.ln(g, -24, 12, -26, 34, 6.4, DT.shade(c, 0.86));
-    DT.ln(g, 20, 12, 23, 34, 6.4, DT.shade(c, 0.86));
-    DT.ln(g, -14, 13, -13, 34, 6, c); DT.ln(g, 30, 12, 31, 34, 6, c);
-    DT.ell(g, 0, 2, 36, 17, c);
-    DT.ell(g, -6, -13, 15, 11, c);
-    g.beginPath(); g.moveTo(28, -4); g.quadraticCurveTo(44, -16, 46, -30);
-    g.lineWidth = 11; g.strokeStyle = c; g.lineCap = 'round'; g.stroke();
-    DT.ell(g, 50, -32, 11, 6.6, c, 0.35);
-    DT.circ(g, 52, -34.6, 1.8, '#241a12');
-    DT.tri(g, 43, -37, 46, -44, 49, -36, c);
-    DT.rr(g, -20, -24, 28, 17, 4, c2); /* saddle blanket */
-    DT.rr(g, -20, -13, 28, 4.4, 2, o.alt ? '#19d3c5' : '#e84f5e');
-    DT.circ(g, -13, -16, 2.6, '#f7ead2'); DT.circ(g, 1, -16, 2.6, '#f7ead2');
-    DT.ln(g, -35, -4, -41, 16, 4, DT.shade(c, 0.8));
+    /* Hero proportions: deep body, one clear hump under the saddle,
+       thick S-neck, long head with muzzle, legs with knees and feet. */
+    DT.shadow(g, 2, 38, 46);
+    var leg = function (x, bend, col) {
+      DT.ln(g, x, 12, x + bend, 25, 7.4, col);
+      DT.ln(g, x + bend, 25, x + bend * 0.4, 37, 6, col);
+      DT.ell(g, x + bend * 0.4 + 2.4, 38, 5.4, 2.8, DT.shade(col, 0.8));
+    };
+    leg(-25, -3, DT.shade(c, 0.84)); leg(21, 3, DT.shade(c, 0.84));
+    DT.ln(g, -35, -6, -42, 14, 4.6, DT.shade(c, 0.78));   /* tail */
+    DT.ell(g, -42, 17, 3.6, 6, DT.shade(c, 0.62));
+    DT.ell(g, 0, 1, 38, 19, c);                            /* body */
+    DT.ell(g, -4, 8, 32, 12, DT.shade(c, 1.1));            /* belly light */
+    DT.ell(g, -27, 0, 13, 15, DT.shade(c, 0.94));          /* haunch */
+    DT.ell(g, 26, 0, 12, 14, DT.shade(c, 0.97));           /* shoulder */
+    DT.ell(g, -7, -15, 16, 12, c);                         /* hump */
+    DT.ell(g, -7, -19, 11, 7, DT.shade(c, 1.08));
+    /* thick S-neck rising from the shoulder */
+    g.beginPath(); g.moveTo(24, 4);
+    g.quadraticCurveTo(42, -4, 43, -22);
+    g.quadraticCurveTo(43.6, -32, 48, -38);
+    g.lineWidth = 15; g.strokeStyle = c; g.lineCap = 'round'; g.stroke();
+    g.beginPath(); g.moveTo(30, 2);
+    g.quadraticCurveTo(45, -6, 47, -24);
+    g.lineWidth = 5; g.strokeStyle = DT.shade(c, 1.12); g.stroke();
+    /* long head: skull, muzzle, nostril, eye with lashes, ear */
+    DT.ell(g, 53, -40, 13, 8, c, 0.42);
+    DT.ell(g, 63, -34, 8.6, 5.6, DT.shade(c, 1.1), 0.42);
+    DT.circ(g, 68, -36.4, 1.7, '#5a3a20');
+    DT.ln(g, 62, -29.4, 68, -30.6, 1.9, '#5a3a20');
+    DT.circ(g, 52, -43, 2.5, '#241a12');
+    DT.circ(g, 52.8, -43.8, 0.9, '#fff6e3');
+    DT.ln(g, 49.6, -45.6, 47.4, -47.6, 1.7, '#241a12');
+    DT.tri(g, 42, -45, 44, -54, 49, -46, c);
+    DT.tri(g, 44.6, -46, 45.6, -51, 47.6, -46.4, '#e8a0a8');
+    leg(-14, 2.4, c); leg(31, -2.4, c);
+    /* saddle blanket draped over the hump, patterned, tasselled */
+    DT.rr(g, -22, -26, 31, 20, 5, c2);
+    DT.rr(g, -22, -26, 31, 5, 2.4, DT.shade(c2, 0.7));
+    DT.rr(g, -22, -12.4, 31, 5, 2.4, o.alt ? '#2e8c8c' : '#e84f5e');
+    for (var di = 0; di < 3; di++) { /* woven diamonds */
+      g.save(); g.translate(-14.4 + di * 10.2, -18.4); g.rotate(0.785);
+      DT.rr(g, -3, -3, 6, 6, 1, '#f7ead2'); g.restore();
+    }
+    for (var tsi = 0; tsi < (o.alt ? 3 : 4); tsi++) /* tassels: count them */
+      DT.ln(g, -18.4 + tsi * 8.6, -7.4, -18.4 + tsi * 8.6, -1.8, 2.6, '#e8c84a');
+    DT.rr(g, -14, -32, 16, 7.4, 3.4, '#8c5a2a'); /* saddle seat */
+    DT.circ(g, -6, -33.4, 3, '#c9973f');
+    DT.ln(g, 56, -32, 34, -12, 2.4, '#8c3b2e');  /* bridle rein */
+    DT.circ(g, 57, -32.6, 2.8, '#e8c84a');
+    DT.ln(g, 46, -46, 60, -38, 2.6, '#8c3b2e');  /* headstall */
     break; }
   case 'palm': {
     DT.shadow(g, 6, 44, 26);
@@ -364,12 +617,13 @@ DT.drawObject = function (g, o, t) {
         14 + Math.cos(qa) * 46, -20 + Math.sin(qa) * 34 + 12);
       g.lineWidth = 5.4; g.strokeStyle = qi % 2 ? '#2f8c57' : '#43a866'; g.stroke();
     }
-    DT.circ(g, 9, -14, 5.4, '#7a4a2a'); DT.circ(g, 19, -13, 5, '#8a5a34');
+    DT.circ(g, 9, -14, 5.4, '#7a4a2a');
+    if (!o.alt) DT.circ(g, 19, -13, 5, '#8a5a34'); /* alt: one coconut */
     break; }
   case 'fire': {
     DT.shadow(g, 0, 18, 22);
     DT.ln(g, -17, 16, 15, 8, 6.4, '#5a3a20'); DT.ln(g, 17, 16, -15, 8, 6.4, '#6e4726');
-    var ff = 1 + Math.sin(t * 8 + v * 4) * 0.12;
+    var ff = (o.alt ? 0.72 : 1) * (1 + Math.sin(t * 8 + v * 4) * 0.12); /* alt: dying fire */
     DT.ell(g, 0, -4 * ff, 13, 21 * ff, '#e86a2e');
     DT.ell(g, 0, 2 * ff, 8.6, 14.6 * ff, '#ffb52e');
     DT.ell(g, 0, 7, 4.6, 8.4, '#fff3c4');
@@ -392,7 +646,8 @@ DT.drawObject = function (g, o, t) {
     for (var hi = 0; hi < 7; hi++) {
       var ha = -2.7 + hi * 0.46;
       DT.ln(g, 0, 16, Math.cos(ha) * 21, 16 + Math.sin(ha) * 26, 3, DT.shade(c, 0.75));
-      DT.circ(g, Math.cos(ha) * 21, 16 + Math.sin(ha) * 26, 3.4, c);
+      DT.circ(g, Math.cos(ha) * 21, 16 + Math.sin(ha) * 26, 3.4,
+        o.alt && hi % 2 ? '#e86a92' : c); /* alt: berries on the shrub */
     }
     break; }
   case 'window': { /* lit shop window full of books */
@@ -412,9 +667,11 @@ DT.drawObject = function (g, o, t) {
     DT.shadow(g, 0, 42, 13);
     DT.ln(g, 0, 42, 0, -26, 5.4, '#26303a');
     DT.rr(g, -8, 36, 16, 7, 2.4, '#26303a');
-    var pg = g.createRadialGradient(0, -34, 2, 0, -34, 42);
-    pg.addColorStop(0, 'rgba(255,205,100,0.55)'); pg.addColorStop(1, 'rgba(255,205,100,0)');
-    g.fillStyle = pg; g.beginPath(); g.arc(0, -34, 42, 0, 6.2832); g.fill();
+    if (!o.alt) {
+      var pg = g.createRadialGradient(0, -34, 2, 0, -34, 42);
+      pg.addColorStop(0, 'rgba(255,205,100,0.55)'); pg.addColorStop(1, 'rgba(255,205,100,0)');
+      g.fillStyle = pg; g.beginPath(); g.arc(0, -34, 42, 0, 6.2832); g.fill();
+    }
     DT.tri(g, -13, -40, 13, -40, 0, -52, '#26303a');
     DT.rr(g, -9.4, -40, 18.8, 17, 3, o.alt ? '#5c6a76' : '#ffd977');
     DT.ln(g, 0, -40, 0, -23, 2.4, '#26303a');

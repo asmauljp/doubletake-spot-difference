@@ -29,30 +29,61 @@ DT.saveSave = function () {
     }));
   } catch (e) { /* ignore */ }
 };
-var MUT_TYPES = ['color', 'hide', 'detail', 'shift', 'scale', 'pattern'];
-var ALT_COLORS = ['#19d3c5', '#e84f5e', '#ffb52e', '#57b84e', '#b06ae8', '#3f9de8', '#ff7a59'];
+/* Fair mutations only. Each scene curates a pool of objects tagged with
+   the one mutation that suits them (o.mutType): clock hands nudge, a
+   candle goes out, a gear loses a tooth, a book leaves the pile, a
+   frame changes to a neighbouring hue. Nothing flips green-to-pink,
+   nothing balloons in size, no big silhouette vanishes — a difference
+   should reward looking, not announce itself across the room. */
+DT.familyColor = function (hex) {
+  /* Rotate the hue ~34 degrees, keep saturation/lightness: the new
+     colour is plainly a cousin of the old one. */
+  var n = parseInt(hex.slice(1), 16);
+  var r = ((n >> 16) & 255) / 255, gg = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), d = mx - mn;
+  var h = 0, l = (mx + mn) / 2, s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (d !== 0) {
+    if (mx === r) h = ((gg - b) / d) % 6;
+    else if (mx === gg) h = (b - r) / d + 2;
+    else h = (r - gg) / d + 4;
+    h *= 60; if (h < 0) h += 360;
+  }
+  h = (h + 34) % 360;
+  var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  var m = l - c / 2, rgb;
+  if (h < 60) rgb = [c, x, 0]; else if (h < 120) rgb = [x, c, 0];
+  else if (h < 180) rgb = [0, c, x]; else if (h < 240) rgb = [0, x, c];
+  else if (h < 300) rgb = [x, 0, c]; else rgb = [c, 0, x];
+  function hex2(v) {
+    var t = Math.round((v + m) * 255).toString(16);
+    return t.length < 2 ? '0' + t : t;
+  }
+  return '#' + hex2(rgb[0]) + hex2(rgb[1]) + hex2(rgb[2]);
+};
 DT.startLevel = function (levelIdx, seed, keepScore) {
   var w = DT.world, meta = DT.LEVELS[levelIdx];
   w.level = levelIdx; w.seed = seed || 1;
   w.objects = DT.sceneObjects(meta.id);
   var rng = DT.mulberry32(9000 + levelIdx * 131 + w.seed * 17);
-  var eligible = DT.shuffle(rng, w.objects.filter(function (o) { return o.mut; }));
+  /* Curated pool first (tagged in scenes.js); fall back to any mutable
+     object with a gentle detail change if a scene ever runs short. */
+  var pool = DT.shuffle(rng, w.objects.filter(function (o) { return o.mutType; }));
+  var spare = DT.shuffle(rng, w.objects.filter(function (o) {
+    return o.mut && !o.mutType;
+  }));
+  var eligible = pool.concat(spare);
   w.diffs = [];
   for (var i = 0; i < eligible.length && w.diffs.length < meta.diffs; i++) {
     var o = eligible[i], ok = true;
     for (var j = 0; j < w.diffs.length; j++) {
       var d = w.diffs[j];
-      if (Math.hypot(d.x - o.x, d.y - o.y) < 78) { ok = false; break; }
+      if (Math.hypot(d.x - o.x, d.y - o.y) < 72) { ok = false; break; }
     }
     if (!ok) continue;
-    var type = MUT_TYPES[w.diffs.length % MUT_TYPES.length];
-    /* Only small things may vanish; big silhouettes stay put (fair, not obvious). */
-    var hideable = ['leaf', 'flower', 'key', 'tool', 'cup', 'bell', 'mushroom',
-      'butterfly', 'bird', 'pigeon', 'star', 'stone', 'wreath', 'lantern'];
-    if (type === 'hide' && hideable.indexOf(o.kind) < 0) type = 'detail';
     w.diffs.push({
-      obj: o, x: o.x, y: o.y, r: DT.CLICK_R, type: type,
-      altColor: DT.pick(rng, ALT_COLORS)
+      obj: o, x: o.x, y: o.y, r: Math.max(DT.CLICK_R, (o.s || 1) * 24),
+      type: o.mutType || 'detail',
+      altColor: DT.familyColor(o.c || '#c8552e')
     });
   }
   w.found = w.diffs.map(function () { return false; });
@@ -77,8 +108,8 @@ DT.mutatedCopy = function (o) {
     for (var k in o) copy[k] = o[k];
     if (d.type === 'color') copy.c = d.altColor;
     else if (d.type === 'detail' || d.type === 'pattern') copy.alt = true;
-    else if (d.type === 'shift') { copy.x += 17; copy.y -= 11; }
-    else if (d.type === 'scale') { copy.s = (o.s || 1) * 1.24; copy.rot = (o.rot || 0) + 0.3; }
+    else if (d.type === 'shift') { copy.x += 11; copy.y -= 7; }
+    else if (d.type === 'scale') { copy.s = (o.s || 1) * 1.1; copy.rot = (o.rot || 0) + 0.07; }
     return copy;
   }
   return o;

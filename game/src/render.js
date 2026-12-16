@@ -2,19 +2,21 @@
 /* Frame renderer: both picture panels through one code path, found
    markers on both, hint pulse, miss crosses, particles, crosshair. */
 DT.drawMarker = function (g, x, y, t) {
-  var pulse = 1 + Math.sin(t * 5) * 0.045;
+  /* Slim ring with a dark outline: readable at 768px, but it frames the
+     found object instead of swallowing it. */
+  var pulse = 1 + Math.sin(t * 5) * 0.035;
   g.save(); g.translate(x, y); g.scale(pulse, pulse);
-  g.beginPath(); g.arc(0, 0, 27, 0, 6.2832);
-  g.lineWidth = 7; g.strokeStyle = 'rgba(20,12,6,0.85)'; g.stroke();
-  g.beginPath(); g.arc(0, 0, 27, 0, 6.2832);
-  g.lineWidth = 4.6; g.strokeStyle = '#ffb52e'; g.stroke();
-  g.beginPath(); g.arc(0, 0, 21.5, 0, 6.2832);
-  g.lineWidth = 2.6; g.strokeStyle = '#19d3c5'; g.stroke();
-  DT.circ(g, 19, -19, 11, '#19d3c5');
-  g.lineWidth = 2.4; g.strokeStyle = '#123a36';
-  g.beginPath(); g.arc(19, -19, 11, 0, 6.2832); g.stroke();
-  g.beginPath(); g.moveTo(13.6, -19); g.lineTo(17.4, -15.2); g.lineTo(25, -23.4);
-  g.lineWidth = 3.6; g.strokeStyle = '#123a36'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.arc(0, 0, 25, 0, 6.2832);
+  g.lineWidth = 5.4; g.strokeStyle = 'rgba(20,12,6,0.88)'; g.stroke();
+  g.beginPath(); g.arc(0, 0, 25, 0, 6.2832);
+  g.lineWidth = 3; g.strokeStyle = '#ffb52e'; g.stroke();
+  g.beginPath(); g.arc(0, 0, 20.6, 0, 6.2832);
+  g.lineWidth = 1.7; g.strokeStyle = 'rgba(25,211,197,0.9)'; g.stroke();
+  DT.circ(g, 18, -18, 9.6, '#19d3c5');
+  g.lineWidth = 2.2; g.strokeStyle = '#123a36';
+  g.beginPath(); g.arc(18, -18, 9.6, 0, 6.2832); g.stroke();
+  g.beginPath(); g.moveTo(13.4, -18); g.lineTo(16.8, -14.6); g.lineTo(23.2, -22.2);
+  g.lineWidth = 3.2; g.strokeStyle = '#123a36'; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
   g.restore();
 };
 DT.drawPanel = function (g, panel, ox) {
@@ -100,7 +102,7 @@ DT.draw = function (g) {
         ? [['PLAY AGAIN', 'level:0'], ['LEVELS', 'title']]
         : [['NEXT LEVEL', 'next'], ['LEVELS', 'title']]);
     for (var i = 0; i < 3; i++)
-      DT.starShape(g, DT.W / 2 - 56 + i * 56, card.y + 108, 25, i < (w.lastStars || 1));
+      DT.starShape(g, DT.W / 2 - 52 + i * 52, card.y + 84, 22, i < (w.lastStars || 1));
   } else if (w.screen === 'gameover') {
     DT.overlayCard(g, 'OUT OF LUCK',
       [DT.remaining() + ' differences were still hiding',

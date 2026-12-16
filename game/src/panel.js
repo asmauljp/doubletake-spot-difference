@@ -105,19 +105,21 @@ DT.drawBottomBar = function (g) {
     1252, y + 29, 16, '#c9a878', 'right', 'normal');
 };
 DT.overlayCard = function (g, title, lines, buttons) {
-  g.fillStyle = 'rgba(18,10,5,0.55)'; g.fillRect(0, 0, DT.W, DT.H);
-  var cw = 448, ch = 308, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 8;
+  /* Compact card, light dim: the finished scene stays bright and
+     readable behind the result (well under 35% of the frame). */
+  g.fillStyle = 'rgba(18,10,5,0.26)'; g.fillRect(0, 0, DT.W, DT.H);
+  var cw = 404, ch = 272, x = (DT.W - cw) / 2, y = (DT.H - ch) / 2 + 6;
   DT.rr(g, x, y + 8, cw, ch, 22, 'rgba(0,0,0,0.4)');
-  DT.rr(g, x, y, cw, ch, 22, '#2c1c10');
+  DT.rr(g, x, y, cw, ch, 22, 'rgba(44,28,16,0.96)');
   g.lineWidth = 3; g.strokeStyle = '#ffb52e';
   g.beginPath(); g.roundRect(x, y, cw, ch, 22); g.stroke();
-  DT.text(g, title, DT.W / 2, y + 52, 38, '#ffd977', 'center');
+  DT.text(g, title, DT.W / 2, y + 44, 33, '#ffd977', 'center');
   for (var i = 0; i < lines.length; i++)
-    DT.text(g, lines[i], DT.W / 2, y + 104 + i * 34, 21, '#fff6e3', 'center', 'normal');
-  var bw = 196, gap = 18, totalW = buttons.length * bw + (buttons.length - 1) * gap;
+    DT.text(g, lines[i], DT.W / 2, y + 92 + i * 30, 20, '#fff6e3', 'center', 'normal');
+  var bw = 172, gap = 16, totalW = buttons.length * bw + (buttons.length - 1) * gap;
   for (i = 0; i < buttons.length; i++)
-    DT.button(g, (DT.W - totalW) / 2 + i * (bw + gap), y + ch - 76, bw, 54,
-      buttons[i][0], buttons[i][1], { fill: i === 0 ? '#c2552e' : '#5a3d6e', size: 21 });
+    DT.button(g, (DT.W - totalW) / 2 + i * (bw + gap), y + ch - 68, bw, 50,
+      buttons[i][0], buttons[i][1], { fill: i === 0 ? '#c2552e' : '#5a3d6e', size: 20 });
   return { x: x, y: y, w: cw, h: ch };
 };
 DT.drawTitle = function (g) {
@@ -135,7 +137,7 @@ DT.drawTitle = function (g) {
     DT.rr(g, cx, cy + 5, 376, 176, 16, 'rgba(0,0,0,0.4)');
     g.save();
     g.beginPath(); g.roundRect(cx, cy, 376, 176, 16); g.clip();
-    g.translate(cx + 8, cy + 6); g.scale(360 / DT.PANEL_W, 118 / DT.PANEL_H);
+    g.translate(cx + 8, cy - 8); g.scale(360 / DT.PANEL_W, 148 / DT.PANEL_H);
     DT.paintBackdrop(g, DT.LEVELS[i].id, w.t);
     var objs = DT.sceneObjects(DT.LEVELS[i].id);
     for (var j = 0; j < objs.length; j += 2) DT.drawObject(g, objs[j], w.t);
